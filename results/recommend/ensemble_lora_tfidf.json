@@ -1,0 +1,48 @@
+{
+ "model": "ensemble_lora_tfidf",
+ "macro_f1_test": 0.7412,
+ "macro_f1_test_without_bias": 0.7232,
+ "macro_f1_val": 0.737,
+ "accuracy_test": 0.8714,
+ "bias": [
+  0.0,
+  -1.2,
+  -0.9
+ ],
+ "per_class": {
+  "recommended": {
+   "precision": 0.9537,
+   "recall": 0.9278,
+   "f1-score": 0.9406
+  },
+  "not_recommended": {
+   "precision": 0.777,
+   "recall": 0.749,
+   "f1-score": 0.7628
+  },
+  "no_idea": {
+   "precision": 0.4727,
+   "recall": 0.5781,
+   "f1-score": 0.5201
+  }
+ },
+ "confusion_matrix": [
+  [
+   73440,
+   511,
+   5202
+  ],
+  [
+   413,
+   7238,
+   2012
+  ],
+  [
+   3152,
+   1566,
+   6466
+  ]
+ ],
+ "n_test": 100000,
+ "lora_weight": 0.7
+}

@@ -1,0 +1,50 @@
+{
+ "model": "tfidf_logreg",
+ "macro_f1_test": 0.7062,
+ "macro_f1_test_without_bias": 0.6849,
+ "macro_f1_val": 0.7027,
+ "accuracy_test": 0.8555,
+ "bias": [
+  0.0,
+  -1.5,
+  -1.2
+ ],
+ "per_class": {
+  "recommended": {
+   "precision": 0.9392,
+   "recall": 0.9243,
+   "f1-score": 0.9317
+  },
+  "not_recommended": {
+   "precision": 0.747,
+   "recall": 0.7011,
+   "f1-score": 0.7233
+  },
+  "no_idea": {
+   "precision": 0.4307,
+   "recall": 0.5018,
+   "f1-score": 0.4636
+  }
+ },
+ "confusion_matrix": [
+  [
+   73164,
+   646,
+   5343
+  ],
+  [
+   814,
+   6775,
+   2074
+  ],
+  [
+   3923,
+   1649,
+   5612
+  ]
+ ],
+ "n_test": 100000,
+ "train_seconds": 113,
+ "inference_ms_per_review": 0.001,
+ "features": 376115
+}

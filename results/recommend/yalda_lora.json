@@ -1,0 +1,54 @@
+{
+ "model": "yalda_lora",
+ "macro_f1_test": 0.739,
+ "macro_f1_test_without_bias": 0.7209,
+ "macro_f1_val": 0.7327,
+ "accuracy_test": 0.8706,
+ "bias": [
+  0.0,
+  -1.2,
+  -0.9
+ ],
+ "per_class": {
+  "recommended": {
+   "precision": 0.9527,
+   "recall": 0.9277,
+   "f1-score": 0.9401
+  },
+  "not_recommended": {
+   "precision": 0.7739,
+   "recall": 0.7496,
+   "f1-score": 0.7615
+  },
+  "no_idea": {
+   "precision": 0.4703,
+   "recall": 0.5704,
+   "f1-score": 0.5155
+  }
+ },
+ "confusion_matrix": [
+  [
+   73434,
+   531,
+   5188
+  ],
+  [
+   423,
+   7243,
+   1997
+  ],
+  [
+   3220,
+   1585,
+   6379
+  ]
+ ],
+ "n_test": 100000,
+ "train_seconds": 3573,
+ "train_rows": 150000,
+ "steps": 4688,
+ "max_len": 128,
+ "trainable_params": 10095616,
+ "total_params": 605875200,
+ "inference_ms_per_review": 4.529
+}

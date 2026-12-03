@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digikala Shopping Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fb;--panel:#ffffff;--ink:#1b1f2e;--muted:#6b7286;--line:#e6e8f0;
+  --accent:#ef394e;--accent2:#5b4bdb;--good:#16a37b;--bad:#e5484d;--warn:#f0a020;
+  --chip:#f0f1f7;--shadow:0 6px 24px rgba(28,32,60,.07);--r:16px
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1117;--panel:#171a23;--ink:#e9ebf3;--muted:#9097ab;--line:#262a37;--chip:#20242f;
+  --shadow:0 6px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;font-size:15px;line-height:1.8}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;box-shadow:var(--shadow)}
+h1{font-size:21px;margin:0;font-weight:800}
+.sub{color:var(--muted);font-size:13px}
+.status{margin-inline-start:auto;font-size:12.5px;padding:6px 12px;border-radius:99px;background:var(--chip);color:var(--muted);display:flex;gap:7px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.dot.on{background:var(--good)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+nav button{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:500;padding:9px 16px;border-radius:12px;cursor:pointer;transition:.15s}
+nav button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.ask{display:flex;gap:10px}
+.ask input,.ask textarea,.pick input{flex:1;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:none}
+.ask textarea{min-height:92px;resize:vertical}
+.ask input:focus,.ask textarea:focus,.pick input:focus{border-color:var(--accent2)}
+.go{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 22px;background:linear-gradient(135deg,var(--accent),#d81b60);color:#fff;cursor:pointer;min-width:110px}
+.go:disabled{opacity:.6;cursor:wait}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.chip{font-size:12.5px;padding:5px 11px;border-radius:99px;background:var(--chip);color:var(--muted);cursor:pointer;border:1px solid transparent}
+.chip:hover{border-color:var(--accent2);color:var(--ink)}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--chip);margin:2px 0 2px 4px}
+.tag.good{background:rgba(22,163,123,.12);color:var(--good)}
+.tag.bad{background:rgba(229,72,77,.12);color:var(--bad)}
+.tag.cons{background:rgba(91,75,219,.12);color:var(--accent2)}
+.panel{display:none}.panel.on{display:block}
+.out{margin-top:16px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.meta span{background:var(--chip);padding:3px 10px;border-radius:99px}
+.meta .ok{color:var(--good)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.prod{display:flex;flex-direction:column;gap:6px;animation:rise .35s both}
+.prod h3{font-size:14.5px;margin:0;line-height:1.7}
+.prod .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.price{font-weight:800;color:var(--ink);font-size:15px}
+.ring{--p:0;width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--good) calc(var(--p)*1%),var(--chip) 0);display:grid;place-items:center;flex:none}
+.ring b{width:42px;height:42px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:12.5px}
+.reasons{margin:0;padding-inline-start:18px;font-size:13px;color:var(--muted)}
+.quote{font-size:12.5px;background:var(--bg);border-radius:10px;padding:8px 10px;color:var(--muted);border-inline-start:3px solid var(--good)}
+.cid{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--accent2);cursor:pointer;direction:ltr;unicode-bidi:embed;white-space:nowrap}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.answer{font-size:15.5px}
+.points{list-style:none;padding:0;margin:10px 0 0}
+.points li{padding:9px 12px;border-radius:12px;margin-bottom:7px;background:var(--bg);border-inline-start:4px solid var(--muted);animation:rise .3s both}
+.points li.positive{border-color:var(--good)}.points li.negative{border-color:var(--bad)}
+.ev{max-height:520px;overflow:auto}
+.ev .item{padding:9px 11px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;font-size:13px;transition:.2s}
+.ev .item.cited{border-color:rgba(91,75,219,.45)}
+.ev .item.flash{background:rgba(91,75,219,.10);border-color:var(--accent2)}
+.ev .head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat{background:var(--bg);border-radius:12px;padding:8px 14px;min-width:110px}
+.stat b{display:block;font-size:19px}.stat small{color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.bar{display:grid;grid-template-columns:140px 1fr 54px;gap:10px;align-items:center;font-size:13px}
+.bar .t{height:12px;border-radius:99px;background:var(--chip);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));animation:grow .6s both}
+.pick{position:relative}
+.pick input{width:100%}
+.drop{position:absolute;z-index:5;inset-inline:0;top:calc(100% + 4px);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:300px;overflow:auto}
+.drop div{padding:8px 12px;cursor:pointer;font-size:13.5px;border-bottom:1px solid var(--line)}
+.drop div:hover{background:var(--chip)}
+.drop small{color:var(--muted)}
+.selected{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.selected span{background:var(--chip);padding:5px 12px;border-radius:99px;font-size:13px}
+.selected span i{cursor:pointer;color:var(--bad);font-style:normal;margin-inline-start:6px}
+.md table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+.md th,.md td{border:1px solid var(--line);padding:6px 9px;text-align:right;vertical-align:top}
+.md th{background:var(--chip)}
+.md h3,.md h4{margin:14px 0 6px;font-size:15.5px}
+.probs{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.label{font-size:22px;font-weight:800}
+.loading{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--chip);border-top-color:var(--accent);animation:sp 0.8s linear infinite}
+.empty{color:var(--muted);text-align:center;padding:26px}
+.note{font-size:12.5px;color:var(--muted);margin-top:6px}
+.form{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;align-items:center}
+.form label{color:var(--muted);font-size:13.5px}
+.form input,.form select,.console textarea,.console select{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:none;width:100%}
+.form input:focus,.console textarea:focus{border-color:var(--accent2)}
+.ltr{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:8px 16px;background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.console textarea{min-height:170px}
+pre.json{direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:460px;overflow:auto;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;margin:0}
+.badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(91,75,219,.12);color:var(--accent2)}
+.ok-msg{color:var(--good)}.err-msg{color:var(--bad)}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes grow{from{width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">د</div>
+  <div><h1>دستیار هوشمند خرید و تحلیل دیجی‌کالا</h1>
+  <div class="sub">۶٫۱ میلیون نظر واقعی · ۱۴۸ هزار محصول دارای نظر · هر عدد با کد محاسبه می‌شود و هر ادعا شناسه‌ی نظر دارد</div></div>
+  <div class="status"><span class="dot" id="dot"></span><span id="st">در حال بارگذاری</span></div>
+</header>
+
+<nav id="tabs">
+  <button data-p="discover" class="on">کشف محصول</button>
+  <button data-p="qa">پرسش از نظرات</button>
+  <button data-p="compare">مقایسه</button>
+  <button data-p="manager">تحلیل مدیر</button>
+  <button data-p="predict">پیش‌بینی پیشنهاد</button>
+  <button data-p="api">API و ابزارها</button>
+</nav>
+
+<!-- discover -->
+<section class="panel on" id="p-discover">
+  <div class="card">
+    <div class="ask"><input id="dq" placeholder="نیازت را به فارسی بنویس…"><button class="go" id="dgo">جست‌وجو</button></div>
+    <div class="chips" data-for="dq">
+      <span class="chip">یک کیف برای استفاده‌ی روزمره می‌خوام که خیلی گرون نباشه و خریدارها هم ازش راضی باشن</span>
+      <span class="chip">چند وسیله‌ی کاربردی برای سفر معرفی کن که نظر کاربران درباره‌شون خوب باشه</span>
+      <span class="chip">ضد آفتاب برای پوست چرب زیر ۳۰۰ هزار تومن</span>
+      <span class="chip">کتاب داستان برای نوجوان که خواننده‌ها دوستش داشتن</span>
+    </div>
+  </div>
+  <div class="out" id="dout"></div>
+</section>
+
+<!-- qa -->
+<section class="panel" id="p-qa">
+  <div class="card">
+    <div class="pick"><input id="qp" placeholder="نام محصول را جست‌وجو کن (مثلاً ضد آفتاب سینره)"><div class="drop" id="qdrop" hidden></div></div>
+    <div class="selected" id="qsel"></div>
+    <div class="ask" style="margin-top:10px"><input id="qq" placeholder="سؤالت درباره‌ی این محصول…"><button class="go" id="qgo">بپرس</button></div>
+    <div class="chips" data-for="qq">
+      <span class="chip">مردم بیشتر از چه چیزی در این محصول راضی بودند؟</span>
+      <span class="chip">ایرادهای پرتکرار این محصول چیست؟</span>
+      <span class="chip">خریداران درباره‌ی کیفیت این محصول چه گفته‌اند؟</span>
+      <span class="chip">آیا با توجه به تجربه‌ی کاربران ارزش خرید دارد؟</span>
+    </div>
+  </div>
+  <div class="out" id="qout"></div>
+</section>
+
+<!-- compare -->
+<section class="panel" id="p-compare">
+  <div class="card">
+    <div class="pick"><input id="cp" placeholder="دو یا سه محصول را جست‌وجو و انتخاب کن"><div class="drop" id="cdrop" hidden></div></div>
+    <div class="selected" id="csel"></div>
+    <div class="ask" style="margin-top:10px"><input id="cq" placeholder="سؤال اختیاری (مثلاً کدام برای پوست چرب بهتر است؟)"><button class="go" id="cgo">مقایسه کن</button></div>
+    <div class="chips" data-for="cq">
+      <span class="chip">این دو محصول را با هم مقایسه کن. از نظر کاربران کدام انتخاب بهتری است و چرا؟</span>
+      <span class="chip">کدام برای پوست چرب بهتر است؟</span>
+      <span class="chip">کدام دوام بیشتری دارد؟</span>
+    </div>
+  </div>
+  <div class="out" id="cout"></div>
+</section>
+
+<!-- manager -->
+<section class="panel" id="p-manager">
+  <div class="card">
+    <div class="ask"><input id="mq" placeholder="سؤال تحلیلی درباره‌ی یک دسته یا برند…"><button class="go" id="mgo">تحلیل کن</button></div>
+    <div class="chips" data-for="mq">
+      <span class="chip">پرتکرارترین شکایت کاربران در دسته‌ی مراقبت پوست چیست؟</span>
+      <span class="chip">کدام محصولات اسباب بازی نظر زیادی دارند اما درصد پیشنهاد خرید آن‌ها پایین است؟</span>
+      <span class="chip">بازخورد کاربران درباره‌ی برندهای اصلی عطر و ادکلن مردانه چه تفاوتی دارد؟</span>
+      <span class="chip">روند رضایت کاربران از کفش مردانه طی سال‌ها چطور بوده؟</span>
+    </div>
+  </div>
+  <div class="out" id="mout"></div>
+</section>
+
+<!-- predict -->
+<section class="panel" id="p-predict">
+  <div class="card">
+    <div class="ask"><textarea id="pq" placeholder="متن یک نظر را بنویس تا وضعیت پیشنهاد خرید پیش‌بینی شود…"></textarea><button class="go" id="pgo">پیش‌بینی</button></div>
+    <div class="chips" data-for="pq">
+      <span class="chip">بعد از دو هفته استفاده کاملا راضیم، بوی خوبی داره و ماندگاریش هم عالیه</span>
+      <span class="chip">جنسش خیلی بی کیفیت بود و بعد از یک هفته پاره شد، پولتون رو دور نریزید</span>
+      <span class="chip">هنوز استفاده نکردم، بسته بندی سالم رسید</span>
+    </div>
+  </div>
+  <div class="out" id="pout"></div>
+</section>
+
+<!-- API settings + console -->
+<section class="panel" id="p-api">
+  <div class="two">
+    <div class="card">
+      <h3 style="margin:0 0 4px">اتصال به API خودت</h3>
+      <div class="note" style="margin:0 0 14px">هر API سازگار با OpenAI (OpenAI، OpenRouter، Ollama، vLLM و …). بعد از ذخیره، همه‌ی ابزارهای داشبورد با همین API کار می‌کنند. کلید فقط در مرورگر خودت می‌ماند و برای هر درخواست به سرور محلی فرستاده می‌شود؛ جایی ذخیره یا ثبت نمی‌شود.</div>
+      <div class="form">
+        <label>نمونه‌ها</label>
+        <select id="apreset">
+          <option value="">انتخاب کن…</option>
+          <option value="https://api.openai.com/v1|gpt-4o-mini">OpenAI</option>
+          <option value="https://openrouter.ai/api/v1|openai/gpt-4o-mini">OpenRouter</option>
+          <option value="http://localhost:11434/v1|gemma4:12b">Ollama (روی همین سیستم)</option>
+          <option value="https://api.groq.com/openai/v1|llama-3.3-70b-versatile">Groq</option>
+        </select>
+        <label>آدرس پایه (Base URL)</label><input id="aurl" class="ltr" placeholder="https://api.openai.com/v1">
+        <label>کلید (API key)</label><input id="akey" class="ltr" type="password" placeholder="sk-…" autocomplete="off">
+        <label>مدل</label><input id="amodel" class="ltr" list="amodels" placeholder="gpt-4o-mini"><datalist id="amodels"></datalist>
+        <label>درخواست در دقیقه</label><input id="arpm" class="ltr" placeholder="خالی = بدون محدودیت">
+      </div>
+      <div class="btns">
+        <button class="btn" id="atest">آزمایش اتصال</button>
+        <button class="btn primary" id="asave">ذخیره و استفاده</button>
+        <button class="btn" id="areset">برگشت به API پیش‌فرض سرور</button>
+      </div>
+      <div class="note" id="amsg" style="margin-top:12px"></div>
+    </div>
+    <div class="card console">
+      <h3 style="margin:0 0 4px">کنسول API</h3>
+      <div class="note" style="margin:0 0 12px">هر ابزار را مستقیم صدا بزن و خروجی خام JSON را ببین؛ دستور curl همان درخواست هم آماده است.</div>
+      <select id="cend">
+        <option value="POST /api/discover">POST /api/discover · کشف محصول</option>
+        <option value="POST /api/qa">POST /api/qa · پرسش از نظرات</option>
+        <option value="POST /api/compare">POST /api/compare · مقایسه</option>
+        <option value="POST /api/manager">POST /api/manager · تحلیل مدیر</option>
+        <option value="POST /api/chat">POST /api/chat · یک پیام آزاد (مسیریاب)</option>
+        <option value="POST /api/predict">POST /api/predict · پیش‌بینی پیشنهاد</option>
+        <option value="GET /api/products">GET /api/products · جست‌وجوی عنوان</option>
+      </select>
+      <textarea id="cbody" class="ltr" style="margin-top:10px"></textarea>
+      <div class="btns"><button class="btn primary" id="csend">ارسال</button><span class="badge" id="cuse"></span></div>
+      <div class="note" style="margin-top:12px">curl</div>
+      <pre class="json" id="ccurl" style="max-height:140px"></pre>
+      <div class="note" style="margin-top:12px" id="cstat">پاسخ</div>
+      <pre class="json" id="cout">—</pre>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), fa=n=>n==null?'—':Number(n).toLocaleString('fa-IR');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// --- user API settings (kept in this browser only)
+function llmCfg(){try{return JSON.parse(localStorage.getItem('dka-llm')||'null')}catch(e){return null}}
+function llmHeaders(){const c=llmCfg(); if(!c) return {}; const h={};
+  if(c.url) h['X-LLM-Base-URL']=c.url; if(c.key) h['X-LLM-Key']=c.key; if(c.model) h['X-LLM-Model']=c.model; if(c.rpm) h['X-LLM-RPM']=String(c.rpm); return h}
+async function api(path, body){
+  const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json',...llmHeaders()},body:JSON.stringify(body)}:{});
+  if(!r.ok) throw new Error((await r.json().catch(()=>({}))).detail||r.statusText);
+  return r.json();
+}
+function loading(el,msg){el.innerHTML=`<div class="card loading"><div class="spin"></div>${msg}</div>`}
+function fail(el,e){el.innerHTML=`<div class="card empty">خطا: ${esc(e.message)}</div>`}
+function meta(r){
+  const u=r.usage||{}, ck=r.checks||{}, n=ck.numbers, c=ck.citations;
+  let h=`<div class="meta"><span>⏱ ${fa(r.latency_s)} ثانیه</span><span>${fa(u.llm_calls)} فراخوانی مدل</span><span>${fa((u.prompt_tokens||0)+(u.completion_tokens||0))} توکن</span>`;
+  if(u.cached_calls) h+=`<span class="ok">${fa(u.cached_calls)} از حافظه‌ی نهان</span>`;
+  if(n&&n.numbers) h+=`<span class="${n.unsupported.length?'':'ok'}">عددها: ${fa(n.numbers-n.unsupported.length)} از ${fa(n.numbers)} با داده تطبیق دارد</span>`;
+  if(c&&c.citations) h+=`<span class="${c.invalid.length?'':'ok'}">ارجاع معتبر: ${fa(c.citations-c.invalid.length)} از ${fa(c.citations)}</span>`;
+  return h+'</div>';
+}
+// tabs
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));
+});
+document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('#'+g.dataset.for).value=c.textContent.trim();}));
+// status
+(async function poll(){try{const s=await api('/api/status');const on=s.data&&s.search;$('#dot').classList.toggle('on',on);const c=llmCfg(); $('#st').textContent=on?'آماده · '+((c&&c.model)||s.model).split('/').pop()+(c?' (API تو)':''):'در حال بارگذاری داده';if(!on)setTimeout(poll,1500)}catch(e){setTimeout(poll,2000)}})();
+
+// ---------- discover
+async function runDiscover(){
+  const q=$('#dq').value.trim(); if(!q) return; const out=$('#dout'); $('#dgo').disabled=true;
+  loading(out,'در حال فهم درخواست و جست‌وجو در ۱۴۸ هزار محصول…');
+  try{const r=await api('/api/discover',{query:q}); const c=r.constraints||{};
+    let chips=`<div class="chips" style="margin:0 0 12px">`;
+    if(c.product) chips+=`<span class="tag">کالا: ${esc(c.product)}</span>`;
+    if(c.use_case) chips+=`<span class="tag">کاربرد: ${esc(c.use_case)}</span>`;
+    if(c.budget==='low') chips+=`<span class="tag cons">قیمت: ارزان نسبت به مشابه‌ها</span>`;
+    if(c.price_max) chips+=`<span class="tag cons">حداکثر ${fa(c.price_max/10)} تومان</span>`;
+    if(c.brand) chips+=`<span class="tag cons">برند: ${esc(c.brand)}</span>`;
+    if(c.satisfaction) chips+=`<span class="tag good">رضایت خریداران مهم است</span>`;
+    chips+=`</div>`;
+    const cards=r.products.map((p,i)=>`<div class="card prod" style="animation-delay:${i*60}ms">
+      <div class="row"><div class="ring" style="--p:${p.rec_pct||0}"><b>${fa(Math.round(p.rec_pct||0))}٪</b></div>
+      <div style="text-align:left"><div class="price">${fa(p.price_toman)} <small>تومان</small></div><div>${fa(p.n_reviews)} نظر · ★ ${fa(p.mean_rate)}</div></div></div>
+      <h3>${esc(p.title)}</h3><div class="row"><span>${esc(p.brand||'')}</span><span>${esc(p.category)}</span></div>
+      <div>${p.top_pros.map(t=>`<span class="tag good">${esc(t)}</span>`).join('')}${p.top_cons.map(t=>`<span class="tag bad">${esc(t)}</span>`).join('')}</div>
+      <ul class="reasons">${p.reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      ${p.evidence.map(e=>`<div class="quote">«${esc(e.text.slice(0,170))}» <span class="cid">#${e.comment_id}</span></div>`).join('')}
+    </div>`).join('');
+    out.innerHTML=chips+(r.notes||[]).map(n=>`<div class="note">${esc(n)}</div>`).join('')+`<div class="grid" style="margin-top:10px">${cards||'<div class="empty">چیزی پیدا نشد</div>'}</div>`+meta(r);
+  }catch(e){fail(out,e)} $('#dgo').disabled=false;
+}
+$('#dgo').onclick=runDiscover; $('#dq').onkeydown=e=>{if(e.key==='Enter')runDiscover()};
+
+// ---------- product picker
+function picker(input,drop,sel,max,state){
+  let t; input.oninput=()=>{clearTimeout(t);const q=input.value.trim();if(q.length<2){drop.hidden=true;return}
+    t=setTimeout(async()=>{try{const hits=await api('/api/products?q='+encodeURIComponent(q));
+      drop.innerHTML=hits.map(h=>`<div data-id="${h.product_id}" data-t="${esc(h.title)}">${esc(h.title)}<br><small>${fa(h.n_reviews)} نظر · ${fa(h.price_toman)} تومان</small></div>`).join('')||'<div>چیزی پیدا نشد</div>';
+      drop.hidden=false; drop.querySelectorAll('[data-id]').forEach(d=>d.onclick=()=>{
+        if(state.length>=max) state.shift(); state.push({id:+d.dataset.id,title:d.dataset.t}); draw(); drop.hidden=true; input.value='';});
+    }catch(e){}},250)};
+  function draw(){sel.innerHTML=state.map((p,i)=>`<span>${esc(p.title.slice(0,60))}<i data-i="${i}">✕</i></span>`).join('');
+    sel.querySelectorAll('i').forEach(x=>x.onclick=()=>{state.splice(+x.dataset.i,1);draw()})}
+  return draw;
+}
+const qState=[], cState=[];
+const drawQ=picker($('#qp'),$('#qdrop'),$('#qsel'),1,qState), drawC=picker($('#cp'),$('#cdrop'),$('#csel'),3,cState);
+
+// ---------- QA
+function bars(items,key,label){const max=Math.max(...items.map(x=>x[key]),1);
+  return `<div class="bars">${items.map(x=>`<div class="bar"><span>${esc(x[label])}</span><span class="t"><i style="width:${100*x[key]/max}%"></i></span><span>${fa(x[key])}</span></div>`).join('')}</div>`}
+async function runQA(){
+  const q=$('#qq').value.trim(); if(!qState.length||!q) return; const out=$('#qout'); $('#qgo').disabled=true;
+  loading(out,'در حال بازیابی نظرهای مرتبط و نوشتن پاسخ مستند…');
+  try{const r=await api('/api/qa',{product_id:qState[0].id,question:q}); const f=r.facts;
+    const pts=r.points.map(p=>`<li class="${p.polarity}">${esc(p.text)} ${p.comment_ids.map(i=>`<span class="cid" data-c="${i}">#${i}</span>`).join(' ')}</li>`).join('');
+    const ev=r.evidence.map(e=>`<div class="item ${e.cited?'cited':''}" id="ev-${e.comment_id}"><div class="head"><span class="cid">#${e.comment_id}</span><span>${e.status==='recommended'?'👍 پیشنهاد می‌کند':e.status==='not_recommended'?'👎 پیشنهاد نمی‌کند':'—'} ${e.rate?'· ★'+fa(e.rate):''}</span></div>${esc(e.text)}</div>`).join('');
+    out.innerHTML=`<div class="two"><div class="card"><div class="stats">
+      <div class="stat"><b>${fa(f.recommended_pct)}٪</b><small>پیشنهاد خرید</small></div><div class="stat"><b>${fa(f.mean_rate_out_of_5)}</b><small>میانگین امتیاز</small></div><div class="stat"><b>${fa(f.n_reviews)}</b><small>نظر</small></div></div>
+      <div class="answer">${esc(r.answer)}</div><ul class="points">${pts}</ul>${r.verdict?`<div class="quote" style="border-color:var(--accent2);margin-top:8px"><b>جمع‌بندی (استنتاج):</b> ${esc(r.verdict)}</div>`:''}
+      ${f.top_praised.length?`<h4>بیشترین تعریف (از همه‌ی نظرها)</h4>${bars(f.top_praised,'reviews','aspect')}`:''}
+      ${f.top_complained.length?`<h4>بیشترین شکایت</h4>${bars(f.top_complained,'reviews','aspect')}`:''}${meta(r)}</div>
+      <div class="card"><h4 style="margin-top:0">نظرهای بازیابی‌شده (شواهد)</h4><div class="ev">${ev}</div></div></div>`;
+    out.querySelectorAll('.points .cid').forEach(c=>c.onclick=()=>{const el=$('#ev-'+c.dataset.c); if(!el)return; el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1600)});
+  }catch(e){fail(out,e)} $('#qgo').disabled=false;
+}
+$('#qgo').onclick=runQA; $('#qq').onkeydown=e=>{if(e.key==='Enter')runQA()};
+
+// ---------- markdown (tables, headings, bold, lists)
+function md(s){const lines=String(s).split('\n');let h='',i=0;
+  const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[(\d{5,})\]/g,'<span class="cid">#$1</span>');
+  while(i<lines.length){const l=lines[i];
+    if(/^\s*\|/.test(l)){const rows=[];while(i<lines.length&&/^\s*\|/.test(lines[i])){rows.push(lines[i]);i++}
+      const cells=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+      const body=rows.filter(r=>!/^\s*\|[\s:\-|]+\|\s*$/.test(r));
+      h+='<table>'+body.map((r,k)=>'<tr>'+cells(r).map(c=>k?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join('')+'</tr>').join('')+'</table>';continue}
+    if(/^#{2,4}\s/.test(l)) h+=`<h3>${inl(l.replace(/^#+\s*/,''))}</h3>`;
+    else if(/^\s*[-*]\s+/.test(l)) h+=`<div>• ${inl(l.replace(/^\s*[-*]\s+/,''))}</div>`;
+    else if(l.trim()) h+=`<p style="margin:4px 0">${inl(l)}</p>`;
+    i++}
+  return `<div class="md">${h}</div>`}
+
+// ---------- compare
+async function runCompare(){
+  if(cState.length<2) return; const out=$('#cout'); $('#cgo').disabled=true;
+  loading(out,'در حال محاسبه‌ی آمار و بازیابی شواهد هر محصول…');
+  try{const r=await api('/api/compare',{product_ids:cState.map(p=>p.id),question:$('#cq').value.trim()});
+    out.innerHTML=`<div class="card">${md(r.answer)}${meta(r)}</div>`;
+  }catch(e){fail(out,e)} $('#cgo').disabled=false;
+}
+$('#cgo').onclick=runCompare;
+
+// ---------- manager
+function managerChart(res){
+  if(!res) return '';
+  if(res.aspects) return `<h4>سهم هر جنبه (٪ از نظرهای دارای نکته)</h4>${bars(res.aspects,'share_pct','label')}`;
+  if(res.brands) return `<h4>درصد پیشنهاد هر برند</h4>${bars(res.brands,'recommended_pct','brand')}`;
+  if(res.products) return `<h4>درصد پیشنهاد محصولات پرنظر</h4>${bars(res.products.map(p=>({...p,t:p.title.slice(0,32)})),'recommended_pct','t')}`;
+  if(res.years) return `<h4>درصد پیشنهاد در هر سال</h4>${bars(res.years.map(y=>({...y,y:String(y.year)})),'recommended_pct','y')}`;
+  return '';
+}
+async function runManager(){
+  const q=$('#mq').value.trim(); if(!q) return; const out=$('#mout'); $('#mgo').disabled=true;
+  loading(out,'در حال تحلیل همه‌ی نظرهای دسته…');
+  try{const r=await api('/api/manager',{question:q}); const ro=r.routing||{};
+    out.innerHTML=`<div class="two"><div class="card"><div class="chips" style="margin:0 0 8px"><span class="tag">تحلیل: ${esc(ro.intent)}</span><span class="tag">دسته: ${esc(ro.category||'—')}</span><span class="tag">تشخیص با: ${ro.router==='rules'?'قاعده (بدون مدل)':'مدل زبانی'}</span></div>${md(r.answer)}${meta(r)}</div>
+      <div class="card">${managerChart(r.results)}${r.results&&r.results.overview?`<div class="note">پایه: ${fa(r.results.overview.n_comments)} نظر در این دسته</div>`:''}</div></div>`;
+  }catch(e){fail(out,e)} $('#mgo').disabled=false;
+}
+$('#mgo').onclick=runManager; $('#mq').onkeydown=e=>{if(e.key==='Enter')runManager()};
+
+// ---------- predict
+const NAMES={recommended:'پیشنهاد می‌کند',not_recommended:'پیشنهاد نمی‌کند',no_idea:'نظری ندارد'};
+async function runPredict(){
+  const t=$('#pq').value.trim(); if(!t) return; const out=$('#pout'); $('#pgo').disabled=true;
+  loading(out,'در حال پیش‌بینی…');
+  try{const r=await api('/api/predict',{text:t});
+    const items=Object.entries(r.probabilities).map(([k,v])=>({k:NAMES[k],v:Math.round(v*100)}));
+    out.innerHTML=`<div class="card"><div class="label">${NAMES[r.label]}</div><div class="note">مدل: ${r.model==='yalda_lora'?'Yalda + LoRA (تنظیم دقیق‌شده)':'TF-IDF + رگرسیون لجستیک'}</div>${bars(items,'v','k')}</div>`;
+  }catch(e){fail(out,e)} $('#pgo').disabled=false;
+}
+$('#pgo').onclick=runPredict;
+
+// ---------- API settings
+function fillCfg(){const c=llmCfg()||{}; $('#aurl').value=c.url||''; $('#akey').value=c.key||''; $('#amodel').value=c.model||''; $('#arpm').value=c.rpm||''; showUse()}
+function showUse(){const c=llmCfg(); $('#cuse').textContent=c?('مدل: '+(c.model||'پیش‌فرض')+' · API تو'):'API پیش‌فرض سرور';
+  const st=$('#st'); if(st.textContent.startsWith('آماده')) st.textContent='آماده · '+(c&&c.model?c.model.split('/').pop()+' (API تو)':st.textContent.replace(/^آماده · /,'').replace(' (API تو)',''))}
+$('#apreset').onchange=e=>{if(!e.target.value)return; const [u,m]=e.target.value.split('|'); $('#aurl').value=u; $('#amodel').value=m};
+function msg(t,ok){$('#amsg').innerHTML=`<span class="${ok?'ok-msg':'err-msg'}">${esc(t)}</span>`}
+$('#atest').onclick=async()=>{const url=$('#aurl').value.trim(); if(!url) return msg('آدرس پایه را وارد کن',false);
+  msg('در حال آزمایش…',true);
+  try{const r=await api('/api/llm/test',{base_url:url,api_key:$('#akey').value.trim(),model:$('#amodel').value.trim()});
+    $('#amodels').innerHTML=r.models.map(m=>`<option value="${esc(m)}">`).join(''); if(!$('#amodel').value) $('#amodel').value=r.model;
+    msg(`اتصال برقرار است · مدل ${r.model} · ${fa(r.latency_s)} ثانیه · پاسخ: «${r.reply}»`+(r.models.length?` · ${fa(r.models.length)} مدل در دسترس`:''),true);
+  }catch(e){msg('خطا: '+e.message,false)}};
+$('#asave').onclick=()=>{const c={url:$('#aurl').value.trim(),key:$('#akey').value.trim(),model:$('#amodel').value.trim(),rpm:parseInt($('#arpm').value)||0};
+  if(!c.url&&!c.model) return msg('آدرس یا مدل را وارد کن',false);
+  try{localStorage.setItem('dka-llm',JSON.stringify(c))}catch(e){} showUse(); renderCurl(); msg('ذخیره شد؛ از این به بعد همه‌ی ابزارها با این API کار می‌کنند.',true)};
+$('#areset').onclick=()=>{try{localStorage.removeItem('dka-llm')}catch(e){} fillCfg(); renderCurl(); msg('API پیش‌فرض سرور فعال شد.',true)};
+
+// ---------- API console
+const EXAMPLES={
+ '/api/discover':{query:'ضد آفتاب برای پوست چرب زیر ۳۰۰ هزار تومن',k:5},
+ '/api/qa':{product_id:1644810,question:'ایرادهای پرتکرار این محصول چیست؟'},
+ '/api/compare':{product_ids:[1644810,1645222],question:'کدام برای پوست چرب بهتر است؟'},
+ '/api/manager':{question:'پرتکرارترین شکایت کاربران در دسته‌ی مراقبت پوست چیست؟'},
+ '/api/chat':{message:'یه کیف دوشی ارزون که خریدارها راضی باشن می‌خوام',product_ids:[]},
+ '/api/predict':{text:'جنسش خیلی بی کیفیت بود و بعد از یک هفته پاره شد'},
+ '/api/products':{q:'ضد آفتاب سینره'}};
+function endpoint(){const [m,p]=$('#cend').value.split(' '); return {m,p}}
+function renderCurl(){const {m,p}=endpoint(); let body; try{body=JSON.parse($('#cbody').value||'{}')}catch(e){body=null}
+  const h=llmHeaders(); let lines=[];
+  if(m==='GET'){lines.push(`curl "${location.origin}${p}?q=${encodeURIComponent((body&&body.q)||'')}"`)}
+  else{lines.push(`curl -X POST ${location.origin}${p} \\`,`  -H "Content-Type: application/json" \\`);
+    for(const [k,v] of Object.entries(h)) lines.push(`  -H "${k}: ${k==='X-LLM-Key'?'$LLM_KEY':v}" \\`);
+    lines.push(`  -d '${JSON.stringify(body)}'`)}
+  $('#ccurl').textContent=lines.join('\n')}
+function loadExample(){const {p}=endpoint(); $('#cbody').value=JSON.stringify(EXAMPLES[p],null,2); renderCurl()}
+$('#cend').onchange=loadExample; $('#cbody').oninput=renderCurl;
+$('#csend').onclick=async()=>{const {m,p}=endpoint(); let body; try{body=JSON.parse($('#cbody').value||'{}')}catch(e){$('#cout').textContent='JSON نامعتبر: '+e.message;return}
+  $('#csend').disabled=true; $('#cstat').textContent='در حال ارسال…'; const t=performance.now();
+  try{const r=m==='GET'?await api(p+'?q='+encodeURIComponent(body.q||'')):await api(p,body);
+    $('#cstat').textContent=`پاسخ · ${fa(((performance.now()-t)/1000).toFixed(1))} ثانیه`; $('#cout').textContent=JSON.stringify(r,null,2);
+  }catch(e){$('#cstat').textContent='خطا'; $('#cout').textContent=e.message}
+  $('#csend').disabled=false};
+fillCfg(); loadExample();
+</script>
+</body>
+</html>

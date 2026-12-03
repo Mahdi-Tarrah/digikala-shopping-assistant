@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a90a6"/>
+    </marker>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#ef394e"/><stop offset="1" stop-color="#5b4bdb"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" rx="22" fill="#ffffff"/>
+  <rect x="1" y="1" width="1198" height="598" rx="22" fill="none" stroke="#e6e8f0"/>
+
+  <!-- data column -->
+  <text x="40" y="48" font-size="15" font-weight="700" fill="#5b4bdb">DATA</text>
+  <g font-size="13" fill="#1b1f2e">
+    <rect x="40" y="62" width="230" height="74" rx="12" fill="#f5f6fb" stroke="#e6e8f0"/>
+    <text x="56" y="90" font-weight="700">Raw Digikala CSVs</text>
+    <text x="56" y="112" fill="#6b7286">1.28M product rows · 6.16M reviews</text>
+
+    <rect x="40" y="160" width="230" height="74" rx="12" fill="#f5f6fb" stroke="#e6e8f0"/>
+    <text x="56" y="188" font-weight="700">Cleaning (data_prep)</text>
+    <text x="56" y="210" fill="#6b7286">dedupe · ratings · pros/cons · dates</text>
+
+    <rect x="40" y="258" width="230" height="96" rx="12" fill="#f5f6fb" stroke="#e6e8f0"/>
+    <text x="56" y="286" font-weight="700">Catalogue · 147k products</text>
+    <text x="56" y="308" fill="#6b7286">Wilson satisfaction · price</text>
+    <text x="56" y="328" fill="#6b7286">percentile · top aspects (18)</text>
+
+    <rect x="40" y="378" width="230" height="96" rx="12" fill="#f5f6fb" stroke="#e6e8f0"/>
+    <text x="56" y="406" font-weight="700">Indexes</text>
+    <text x="56" y="428" fill="#6b7286">Yalda vectors + BM25 fallback</text>
+    <text x="56" y="448" fill="#6b7286">768-d INT8 · per-product cache</text>
+  </g>
+  <path d="M155 136 V158" stroke="#8a90a6" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M155 234 V256" stroke="#8a90a6" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M155 354 V376" stroke="#8a90a6" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- router -->
+  <text x="330" y="48" font-size="15" font-weight="700" fill="#5b4bdb">ASSISTANT</text>
+  <rect x="330" y="62" width="520" height="62" rx="14" fill="url(#g)"/>
+  <text x="590" y="90" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Router: rules first (75% of messages, 100% precise), LLM otherwise</text>
+  <text x="590" y="110" font-size="12.5" fill="#ffe9ee" text-anchor="middle">free Persian message → discover · review QA · compare · manager analytics</text>
+
+  <g font-size="12.5" fill="#1b1f2e">
+    <rect x="330" y="150" width="122" height="190" rx="12" fill="#fff" stroke="#d9dcea"/>
+    <text x="391" y="174" font-weight="700" text-anchor="middle" font-size="13.5">1 · Discover</text>
+    <text x="342" y="200">rules + LLM parse</text><text x="342" y="220">semantic search</text>
+    <text x="342" y="240">category focus</text><text x="342" y="260">filters · diversity</text>
+    <text x="342" y="280">rank: relevance</text><text x="342" y="298">+ Wilson score</text>
+    <text x="342" y="320">evidence review id</text>
+
+    <rect x="462" y="150" width="122" height="190" rx="12" fill="#fff" stroke="#d9dcea"/>
+    <text x="523" y="174" font-weight="700" text-anchor="middle" font-size="13.5">2 · Review QA</text>
+    <text x="474" y="200">question type</text><text x="474" y="220">stats of ALL</text>
+    <text x="474" y="238">reviews (code)</text><text x="474" y="258">semantic review</text>
+    <text x="474" y="276">retrieval</text><text x="474" y="298">JSON points</text>
+    <text x="474" y="318">with comment ids</text>
+
+    <rect x="594" y="150" width="122" height="190" rx="12" fill="#fff" stroke="#d9dcea"/>
+    <text x="655" y="174" font-weight="700" text-anchor="middle" font-size="13.5">3 · Compare</text>
+    <text x="606" y="200">facts by code</text><text x="606" y="220">evidence / product</text>
+    <text x="606" y="240">verdict by code</text><text x="606" y="258">(3-point rule)</text>
+    <text x="606" y="280">3 layers: data ·</text><text x="606" y="298">reviews · inference</text>
+
+    <rect x="726" y="150" width="124" height="190" rx="12" fill="#fff" stroke="#d9dcea"/>
+    <text x="788" y="174" font-weight="700" text-anchor="middle" font-size="13.5">4 · Manager</text>
+    <text x="738" y="200">5 analyses on</text><text x="738" y="220">every review of</text>
+    <text x="738" y="240">the category</text><text x="738" y="260">Kruskal-Wallis</text>
+    <text x="738" y="280">for brands</text><text x="738" y="300">LLM report from</text>
+    <text x="738" y="318">numbers only</text>
+  </g>
+  <g stroke="#8a90a6" stroke-width="2" marker-end="url(#a)">
+    <path d="M391 124 V148"/><path d="M523 124 V148"/><path d="M655 124 V148"/><path d="M788 124 V148"/>
+  </g>
+
+  <rect x="330" y="364" width="520" height="56" rx="14" fill="#eefaf5" stroke="#bfe8d6"/>
+  <text x="590" y="388" font-size="13.5" font-weight="700" fill="#16a37b" text-anchor="middle">Grounding checks by code before anything is shown</text>
+  <text x="590" y="408" font-size="12.5" fill="#3d7d68" text-anchor="middle">every number matched to computed facts · unknown or foreign review ids dropped</text>
+  <path d="M590 340 V362" stroke="#8a90a6" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M272 420 C300 420 300 250 328 250" fill="none" stroke="#8a90a6" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+
+  <rect x="330" y="444" width="520" height="118" rx="14" fill="#f5f6fb" stroke="#e6e8f0"/>
+  <text x="346" y="470" font-size="14" font-weight="700" fill="#1b1f2e">Recommendation prediction (recommended / not / no idea)</text>
+  <text x="346" y="494" font-size="12.5" fill="#6b7286">split by product (no leakage) · duplicates of test texts removed from training</text>
+  <text x="346" y="516" font-size="12.5" fill="#6b7286">majority → TF-IDF + logistic regression → Yalda + LoRA (1.7% of weights)</text>
+  <text x="346" y="538" font-size="12.5" fill="#6b7286">class biases tuned on validation for Macro F1, test touched once</text>
+
+  <!-- right column -->
+  <text x="900" y="48" font-size="15" font-weight="700" fill="#5b4bdb">USE AND MEASURE</text>
+  <g font-size="12.5" fill="#1b1f2e">
+    <rect x="900" y="62" width="260" height="122" rx="12" fill="#f5f6fb" stroke="#e6e8f0"/>
+    <text x="916" y="90" font-weight="700" font-size="13.5">Web app</text>
+    <text x="916" y="114" fill="#6b7286">FastAPI JSON API + one-page RTL UI</text>
+    <text x="916" y="134" fill="#6b7286">clickable citations · charts</text>
+    <text x="916" y="154" fill="#6b7286">latency, tokens and checks per answer</text>
+
+    <rect x="900" y="208" width="260" height="142" rx="12" fill="#f5f6fb" stroke="#e6e8f0"/>
+    <text x="916" y="236" font-weight="700" font-size="13.5">LLM layer</text>
+    <text x="916" y="260" fill="#6b7286">any OpenAI-compatible endpoint</text>
+    <text x="916" y="280" fill="#6b7286">client-side rate limit + retries</text>
+    <text x="916" y="300" fill="#6b7286">SQLite answer cache</text>
+    <text x="916" y="320" fill="#6b7286">every call logged (latency, tokens)</text>
+
+    <rect x="900" y="374" width="260" height="188" rx="12" fill="#f5f6fb" stroke="#e6e8f0"/>
+    <text x="916" y="402" font-weight="700" font-size="13.5">Evaluation</text>
+    <text x="916" y="426" fill="#6b7286">fixed sets, gold answers from data</text>
+    <text x="916" y="446" fill="#6b7286">baseline vs full on same questions</text>
+    <text x="916" y="466" fill="#6b7286">code checks: numbers, citations,</text>
+    <text x="916" y="484" fill="#6b7286">constraints, winners, refusals</text>
+    <text x="916" y="506" fill="#6b7286">LLM judge from another family</text>
+    <text x="916" y="526" fill="#6b7286">retrieval precision · citation support</text>
+    <text x="916" y="546" fill="#6b7286">latency p50/p95 · tokens · cost</text>
+  </g>
+  <path d="M852 250 H898" stroke="#8a90a6" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M852 120 H898" stroke="#8a90a6" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M852 470 H898" stroke="#8a90a6" stroke-width="2" marker-end="url(#a)"/>
+</svg>

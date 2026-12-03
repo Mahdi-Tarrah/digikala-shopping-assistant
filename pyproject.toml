@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dka"
+version = "1.0.0"
+description = "LLM shopping assistant and analytics over 6 million Persian product reviews"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Mahdi Tarrah"}]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

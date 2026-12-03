@@ -1,0 +1,14 @@
+# secrets and local settings
+.env
+# data, indexes, models and caches are large or rebuilt from the data
+data/
+index/
+models/
+cache/
+logs/
+results/recommend/*.npy
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/

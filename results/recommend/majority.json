@@ -1,0 +1,47 @@
+{
+ "model": "majority",
+ "macro_f1_test": 0.2945,
+ "macro_f1_test_without_bias": 0.2945,
+ "macro_f1_val": 0.2945,
+ "accuracy_test": 0.7915,
+ "bias": [
+  0.0,
+  -3.0,
+  -3.0
+ ],
+ "per_class": {
+  "recommended": {
+   "precision": 0.7915,
+   "recall": 1.0,
+   "f1-score": 0.8836
+  },
+  "not_recommended": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1-score": 0.0
+  },
+  "no_idea": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1-score": 0.0
+  }
+ },
+ "confusion_matrix": [
+  [
+   79153,
+   0,
+   0
+  ],
+  [
+   9663,
+   0,
+   0
+  ],
+  [
+   11184,
+   0,
+   0
+  ]
+ ],
+ "n_test": 100000
+}

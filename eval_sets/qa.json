@@ -1,0 +1,578 @@
+[
+ {
+  "id": "Q-0-praise",
+  "product_id": 2130854,
+  "title": "کرم مرطوب کننده جانسون مدل SBF حجم 200 میلی لیتر",
+  "question": "مردم بیشتر از چه چیزی در این محصول راضی بودند؟",
+  "type": "praise",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "top_complained": [
+    "بسته‌بندی و ارسال",
+    "قیمت"
+   ],
+   "recommended_pct": 88.2
+  }
+ },
+ {
+  "id": "Q-0-complaints",
+  "product_id": 2130854,
+  "title": "کرم مرطوب کننده جانسون مدل SBF حجم 200 میلی لیتر",
+  "question": "ایرادهای پرتکرار این محصول چیست؟",
+  "type": "complaints",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "top_complained": [
+    "بسته‌بندی و ارسال",
+    "قیمت"
+   ],
+   "recommended_pct": 88.2
+  }
+ },
+ {
+  "id": "Q-0-quality",
+  "product_id": 2130854,
+  "title": "کرم مرطوب کننده جانسون مدل SBF حجم 200 میلی لیتر",
+  "question": "خریداران درباره‌ی کیفیت این محصول چه گفته‌اند؟",
+  "type": "quality",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "top_complained": [
+    "بسته‌بندی و ارسال",
+    "قیمت"
+   ],
+   "recommended_pct": 88.2
+  }
+ },
+ {
+  "id": "Q-0-worth",
+  "product_id": 2130854,
+  "title": "کرم مرطوب کننده جانسون مدل SBF حجم 200 میلی لیتر",
+  "question": "آیا با توجه به تجربه‌ی کاربران ارزش خرید دارد؟",
+  "type": "worth",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "top_complained": [
+    "بسته‌بندی و ارسال",
+    "قیمت"
+   ],
+   "recommended_pct": 88.2
+  }
+ },
+ {
+  "id": "Q-1-praise",
+  "product_id": 2450867,
+  "title": "ماشین بازی طرح مینی بوس",
+  "question": "مردم بیشتر از چه چیزی در این محصول راضی بودند؟",
+  "type": "praise",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "ظاهر و طراحی"
+   ],
+   "top_complained": [
+    "سایز و اندازه",
+    "کیفیت و جنس"
+   ],
+   "recommended_pct": 93.1
+  }
+ },
+ {
+  "id": "Q-1-complaints",
+  "product_id": 2450867,
+  "title": "ماشین بازی طرح مینی بوس",
+  "question": "ایرادهای پرتکرار این محصول چیست؟",
+  "type": "complaints",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "ظاهر و طراحی"
+   ],
+   "top_complained": [
+    "سایز و اندازه",
+    "کیفیت و جنس"
+   ],
+   "recommended_pct": 93.1
+  }
+ },
+ {
+  "id": "Q-1-quality",
+  "product_id": 2450867,
+  "title": "ماشین بازی طرح مینی بوس",
+  "question": "خریداران درباره‌ی کیفیت این محصول چه گفته‌اند؟",
+  "type": "quality",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "ظاهر و طراحی"
+   ],
+   "top_complained": [
+    "سایز و اندازه",
+    "کیفیت و جنس"
+   ],
+   "recommended_pct": 93.1
+  }
+ },
+ {
+  "id": "Q-1-worth",
+  "product_id": 2450867,
+  "title": "ماشین بازی طرح مینی بوس",
+  "question": "آیا با توجه به تجربه‌ی کاربران ارزش خرید دارد؟",
+  "type": "worth",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "ظاهر و طراحی"
+   ],
+   "top_complained": [
+    "سایز و اندازه",
+    "کیفیت و جنس"
+   ],
+   "recommended_pct": 93.1
+  }
+ },
+ {
+  "id": "Q-2-praise",
+  "product_id": 2184647,
+  "title": "نیم بوت مردانه مدل 001 کد m3350m",
+  "question": "مردم بیشتر از چه چیزی در این محصول راضی بودند؟",
+  "type": "praise",
+  "gold": {
+   "top_praised": [
+    "ظاهر و طراحی",
+    "کیفیت و جنس"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "بو"
+   ],
+   "recommended_pct": 82.6
+  }
+ },
+ {
+  "id": "Q-2-complaints",
+  "product_id": 2184647,
+  "title": "نیم بوت مردانه مدل 001 کد m3350m",
+  "question": "ایرادهای پرتکرار این محصول چیست؟",
+  "type": "complaints",
+  "gold": {
+   "top_praised": [
+    "ظاهر و طراحی",
+    "کیفیت و جنس"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "بو"
+   ],
+   "recommended_pct": 82.6
+  }
+ },
+ {
+  "id": "Q-2-quality",
+  "product_id": 2184647,
+  "title": "نیم بوت مردانه مدل 001 کد m3350m",
+  "question": "خریداران درباره‌ی کیفیت این محصول چه گفته‌اند؟",
+  "type": "quality",
+  "gold": {
+   "top_praised": [
+    "ظاهر و طراحی",
+    "کیفیت و جنس"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "بو"
+   ],
+   "recommended_pct": 82.6
+  }
+ },
+ {
+  "id": "Q-2-worth",
+  "product_id": 2184647,
+  "title": "نیم بوت مردانه مدل 001 کد m3350m",
+  "question": "آیا با توجه به تجربه‌ی کاربران ارزش خرید دارد؟",
+  "type": "worth",
+  "gold": {
+   "top_praised": [
+    "ظاهر و طراحی",
+    "کیفیت و جنس"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "بو"
+   ],
+   "recommended_pct": 82.6
+  }
+ },
+ {
+  "id": "Q-3-praise",
+  "product_id": 1749803,
+  "title": "مداد نوکی 0.5 میلی متری جیدو مدل آلفا",
+  "question": "مردم بیشتر از چه چیزی در این محصول راضی بودند؟",
+  "type": "praise",
+  "gold": {
+   "top_praised": [
+    "قیمت",
+    "ظاهر و طراحی"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "حجم و مقدار"
+   ],
+   "recommended_pct": 87.1
+  }
+ },
+ {
+  "id": "Q-3-complaints",
+  "product_id": 1749803,
+  "title": "مداد نوکی 0.5 میلی متری جیدو مدل آلفا",
+  "question": "ایرادهای پرتکرار این محصول چیست؟",
+  "type": "complaints",
+  "gold": {
+   "top_praised": [
+    "قیمت",
+    "ظاهر و طراحی"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "حجم و مقدار"
+   ],
+   "recommended_pct": 87.1
+  }
+ },
+ {
+  "id": "Q-3-quality",
+  "product_id": 1749803,
+  "title": "مداد نوکی 0.5 میلی متری جیدو مدل آلفا",
+  "question": "خریداران درباره‌ی کیفیت این محصول چه گفته‌اند؟",
+  "type": "quality",
+  "gold": {
+   "top_praised": [
+    "قیمت",
+    "ظاهر و طراحی"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "حجم و مقدار"
+   ],
+   "recommended_pct": 87.1
+  }
+ },
+ {
+  "id": "Q-3-worth",
+  "product_id": 1749803,
+  "title": "مداد نوکی 0.5 میلی متری جیدو مدل آلفا",
+  "question": "آیا با توجه به تجربه‌ی کاربران ارزش خرید دارد؟",
+  "type": "worth",
+  "gold": {
+   "top_praised": [
+    "قیمت",
+    "ظاهر و طراحی"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "حجم و مقدار"
+   ],
+   "recommended_pct": 87.1
+  }
+ },
+ {
+  "id": "Q-4-praise",
+  "product_id": 561122,
+  "title": "شامپو مو فابریگاس مدل Wheat Protein حجم 400 میلی لیتر",
+  "question": "مردم بیشتر از چه چیزی در این محصول راضی بودند؟",
+  "type": "praise",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "recommended_pct": 86.9
+  }
+ },
+ {
+  "id": "Q-4-complaints",
+  "product_id": 561122,
+  "title": "شامپو مو فابریگاس مدل Wheat Protein حجم 400 میلی لیتر",
+  "question": "ایرادهای پرتکرار این محصول چیست؟",
+  "type": "complaints",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "recommended_pct": 86.9
+  }
+ },
+ {
+  "id": "Q-4-quality",
+  "product_id": 561122,
+  "title": "شامپو مو فابریگاس مدل Wheat Protein حجم 400 میلی لیتر",
+  "question": "خریداران درباره‌ی کیفیت این محصول چه گفته‌اند؟",
+  "type": "quality",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "recommended_pct": 86.9
+  }
+ },
+ {
+  "id": "Q-4-worth",
+  "product_id": 561122,
+  "title": "شامپو مو فابریگاس مدل Wheat Protein حجم 400 میلی لیتر",
+  "question": "آیا با توجه به تجربه‌ی کاربران ارزش خرید دارد؟",
+  "type": "worth",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "اثرگذاری (پوست، مو و ...)"
+   ],
+   "recommended_pct": 86.9
+  }
+ },
+ {
+  "id": "Q-5-praise",
+  "product_id": 9545646,
+  "title": "ادو پرفیوم مردانه اسکلاره مدل Sauvage حجم 105 میلی لیتر به همراه عطر جیبی مردانه اسکلاره مدل Sauvage حجم 30 میلی لیتر",
+  "question": "مردم بیشتر از چه چیزی در این محصول راضی بودند؟",
+  "type": "praise",
+  "gold": {
+   "top_praised": [
+    "بو",
+    "قیمت"
+   ],
+   "top_complained": [
+    "ماندگاری",
+    "بو"
+   ],
+   "recommended_pct": 85.3
+  }
+ },
+ {
+  "id": "Q-5-complaints",
+  "product_id": 9545646,
+  "title": "ادو پرفیوم مردانه اسکلاره مدل Sauvage حجم 105 میلی لیتر به همراه عطر جیبی مردانه اسکلاره مدل Sauvage حجم 30 میلی لیتر",
+  "question": "ایرادهای پرتکرار این محصول چیست؟",
+  "type": "complaints",
+  "gold": {
+   "top_praised": [
+    "بو",
+    "قیمت"
+   ],
+   "top_complained": [
+    "ماندگاری",
+    "بو"
+   ],
+   "recommended_pct": 85.3
+  }
+ },
+ {
+  "id": "Q-5-quality",
+  "product_id": 9545646,
+  "title": "ادو پرفیوم مردانه اسکلاره مدل Sauvage حجم 105 میلی لیتر به همراه عطر جیبی مردانه اسکلاره مدل Sauvage حجم 30 میلی لیتر",
+  "question": "خریداران درباره‌ی کیفیت این محصول چه گفته‌اند؟",
+  "type": "quality",
+  "gold": {
+   "top_praised": [
+    "بو",
+    "قیمت"
+   ],
+   "top_complained": [
+    "ماندگاری",
+    "بو"
+   ],
+   "recommended_pct": 85.3
+  }
+ },
+ {
+  "id": "Q-5-worth",
+  "product_id": 9545646,
+  "title": "ادو پرفیوم مردانه اسکلاره مدل Sauvage حجم 105 میلی لیتر به همراه عطر جیبی مردانه اسکلاره مدل Sauvage حجم 30 میلی لیتر",
+  "question": "آیا با توجه به تجربه‌ی کاربران ارزش خرید دارد؟",
+  "type": "worth",
+  "gold": {
+   "top_praised": [
+    "بو",
+    "قیمت"
+   ],
+   "top_complained": [
+    "ماندگاری",
+    "بو"
+   ],
+   "recommended_pct": 85.3
+  }
+ },
+ {
+  "id": "Q-6-praise",
+  "product_id": 1794563,
+  "title": "گوشواره زنانه مدل mor-2",
+  "question": "مردم بیشتر از چه چیزی در این محصول راضی بودند؟",
+  "type": "praise",
+  "gold": {
+   "top_praised": [
+    "ظاهر و طراحی",
+    "راحتی و کاربرد"
+   ],
+   "top_complained": [
+    "راحتی و کاربرد",
+    "کیفیت و جنس"
+   ],
+   "recommended_pct": 83.8
+  }
+ },
+ {
+  "id": "Q-6-complaints",
+  "product_id": 1794563,
+  "title": "گوشواره زنانه مدل mor-2",
+  "question": "ایرادهای پرتکرار این محصول چیست؟",
+  "type": "complaints",
+  "gold": {
+   "top_praised": [
+    "ظاهر و طراحی",
+    "راحتی و کاربرد"
+   ],
+   "top_complained": [
+    "راحتی و کاربرد",
+    "کیفیت و جنس"
+   ],
+   "recommended_pct": 83.8
+  }
+ },
+ {
+  "id": "Q-6-quality",
+  "product_id": 1794563,
+  "title": "گوشواره زنانه مدل mor-2",
+  "question": "خریداران درباره‌ی کیفیت این محصول چه گفته‌اند؟",
+  "type": "quality",
+  "gold": {
+   "top_praised": [
+    "ظاهر و طراحی",
+    "راحتی و کاربرد"
+   ],
+   "top_complained": [
+    "راحتی و کاربرد",
+    "کیفیت و جنس"
+   ],
+   "recommended_pct": 83.8
+  }
+ },
+ {
+  "id": "Q-6-worth",
+  "product_id": 1794563,
+  "title": "گوشواره زنانه مدل mor-2",
+  "question": "آیا با توجه به تجربه‌ی کاربران ارزش خرید دارد؟",
+  "type": "worth",
+  "gold": {
+   "top_praised": [
+    "ظاهر و طراحی",
+    "راحتی و کاربرد"
+   ],
+   "top_complained": [
+    "راحتی و کاربرد",
+    "کیفیت و جنس"
+   ],
+   "recommended_pct": 83.8
+  }
+ },
+ {
+  "id": "Q-7-praise",
+  "product_id": 3029559,
+  "title": "بالش بادی دورگردنی اینتکس کد 68675",
+  "question": "مردم بیشتر از چه چیزی در این محصول راضی بودند؟",
+  "type": "praise",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "راحتی و کاربرد"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "قیمت"
+   ],
+   "recommended_pct": 91.1
+  }
+ },
+ {
+  "id": "Q-7-complaints",
+  "product_id": 3029559,
+  "title": "بالش بادی دورگردنی اینتکس کد 68675",
+  "question": "ایرادهای پرتکرار این محصول چیست؟",
+  "type": "complaints",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "راحتی و کاربرد"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "قیمت"
+   ],
+   "recommended_pct": 91.1
+  }
+ },
+ {
+  "id": "Q-7-quality",
+  "product_id": 3029559,
+  "title": "بالش بادی دورگردنی اینتکس کد 68675",
+  "question": "خریداران درباره‌ی کیفیت این محصول چه گفته‌اند؟",
+  "type": "quality",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "راحتی و کاربرد"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "قیمت"
+   ],
+   "recommended_pct": 91.1
+  }
+ },
+ {
+  "id": "Q-7-worth",
+  "product_id": 3029559,
+  "title": "بالش بادی دورگردنی اینتکس کد 68675",
+  "question": "آیا با توجه به تجربه‌ی کاربران ارزش خرید دارد؟",
+  "type": "worth",
+  "gold": {
+   "top_praised": [
+    "کیفیت و جنس",
+    "راحتی و کاربرد"
+   ],
+   "top_complained": [
+    "کیفیت و جنس",
+    "قیمت"
+   ],
+   "recommended_pct": 91.1
+  }
+ }
+]
