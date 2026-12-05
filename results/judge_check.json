@@ -1,12 +1,12 @@
 {
  "judge_vs_code": {
-  "answers_with_unsupported_numbers": 9,
-  "mean_faithfulness_when_numbers_wrong": 2.56,
-  "answers_with_all_numbers_right": 76,
-  "mean_faithfulness_when_numbers_right": 4.29
+  "answers_with_unsupported_numbers": 7,
+  "mean_faithfulness_when_numbers_wrong": 2.86,
+  "answers_with_all_numbers_right": 70,
+  "mean_faithfulness_when_numbers_right": 4.34
  },
  "second_judge": {
-  "model_first": "archive/qwen3.6:35b-a3b",
+  "model_first": "qwen3.6:35b-a3b",
   "model_second": "gemma4:12b",
   "n": 36,
   "spearman_relevance_plus_usefulness": NaN,

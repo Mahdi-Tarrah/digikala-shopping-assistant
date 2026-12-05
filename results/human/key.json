@@ -1,0 +1,322 @@
+[
+ {
+  "row": 1,
+  "part": "qa",
+  "mode": "baseline",
+  "id": "Q-4-quality",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 2,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-5-praise",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 3,
+  "part": "manager",
+  "mode": "baseline",
+  "id": "M-praises-3",
+  "judge_usefulness": 3,
+  "judge_faithfulness": 1
+ },
+ {
+  "row": 4,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-7-praise",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 5,
+  "part": "manager",
+  "mode": "baseline",
+  "id": "M-trend-1",
+  "judge_usefulness": 3,
+  "judge_faithfulness": 1
+ },
+ {
+  "row": 6,
+  "part": "manager",
+  "mode": "full",
+  "id": "M-praises-2",
+  "judge_usefulness": 5,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 7,
+  "part": "manager",
+  "mode": "baseline",
+  "id": "M-low_recommendation-3",
+  "judge_usefulness": 1,
+  "judge_faithfulness": 1
+ },
+ {
+  "row": 8,
+  "part": "manager",
+  "mode": "baseline",
+  "id": "M-brands-4",
+  "judge_usefulness": 1,
+  "judge_faithfulness": 1
+ },
+ {
+  "row": 9,
+  "part": "compare",
+  "mode": "baseline",
+  "id": "C-clear-2",
+  "judge_usefulness": 5,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 10,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-7-quality",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 11,
+  "part": "qa",
+  "mode": "baseline",
+  "id": "Q-5-worth",
+  "judge_usefulness": 5,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 12,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-1-praise",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 13,
+  "part": "compare",
+  "mode": "baseline",
+  "id": "C-aspect-0",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 14,
+  "part": "qa",
+  "mode": "baseline",
+  "id": "Q-1-complaints",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 15,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-1-complaints",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 16,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-1-worth",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 17,
+  "part": "manager",
+  "mode": "full",
+  "id": "M-brands-0",
+  "judge_usefulness": 5,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 18,
+  "part": "compare",
+  "mode": "full",
+  "id": "C-close-1",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 19,
+  "part": "compare",
+  "mode": "full",
+  "id": "C-aspect-4",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 20,
+  "part": "compare",
+  "mode": "full",
+  "id": "C-close-2",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 21,
+  "part": "manager",
+  "mode": "full",
+  "id": "M-praises-0",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 22,
+  "part": "compare",
+  "mode": "baseline",
+  "id": "C-aspect-1",
+  "judge_usefulness": 5,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 23,
+  "part": "manager",
+  "mode": "baseline",
+  "id": "M-trend-4",
+  "judge_usefulness": 2,
+  "judge_faithfulness": 1
+ },
+ {
+  "row": 24,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-3-quality",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 25,
+  "part": "manager",
+  "mode": "baseline",
+  "id": "M-praises-2",
+  "judge_usefulness": 3,
+  "judge_faithfulness": 2
+ },
+ {
+  "row": 26,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-3-praise",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 27,
+  "part": "manager",
+  "mode": "baseline",
+  "id": "M-brands-3",
+  "judge_usefulness": 1,
+  "judge_faithfulness": 1
+ },
+ {
+  "row": 28,
+  "part": "compare",
+  "mode": "full",
+  "id": "C-close-0",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 29,
+  "part": "manager",
+  "mode": "baseline",
+  "id": "M-trend-0",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 2
+ },
+ {
+  "row": 30,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-0-complaints",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 31,
+  "part": "qa",
+  "mode": "baseline",
+  "id": "Q-3-praise",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 32,
+  "part": "compare",
+  "mode": "baseline",
+  "id": "C-sparse-4",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 2
+ },
+ {
+  "row": 33,
+  "part": "manager",
+  "mode": "full",
+  "id": "M-complaints-1",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 34,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-2-praise",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 35,
+  "part": "manager",
+  "mode": "baseline",
+  "id": "M-complaints-4",
+  "judge_usefulness": 3,
+  "judge_faithfulness": 2
+ },
+ {
+  "row": 36,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-6-praise",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 37,
+  "part": "qa",
+  "mode": "baseline",
+  "id": "Q-6-praise",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 3
+ },
+ {
+  "row": 38,
+  "part": "manager",
+  "mode": "baseline",
+  "id": "M-praises-0",
+  "judge_usefulness": 5,
+  "judge_faithfulness": 2
+ },
+ {
+  "row": 39,
+  "part": "qa",
+  "mode": "full",
+  "id": "Q-0-worth",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ },
+ {
+  "row": 40,
+  "part": "compare",
+  "mode": "baseline",
+  "id": "C-clear-3",
+  "judge_usefulness": 4,
+  "judge_faithfulness": 5
+ }
+]

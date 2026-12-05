@@ -271,12 +271,20 @@ def recommend(query: str, *, k: int | None = None, mode: str = "full",
     # colour / size variants share their first words: keep the best-ranked one
     filt = filt[~filt["title"].map(lambda t: " ".join(normalize_fa(t).split()[:6])).duplicated()]
     top = _diverse(filt, c["k"])
+    # Say so when nothing matches the request exactly, instead of silently
+    # showing the closest products (e.g. a brand that does not make the item).
+    exact = not want or any(want <= set(tokens(t)) for t in top["title"])
+    if not exact:
+        notes.append(f"محصولی که دقیقاً «{c['product']}» باشد"
+                     + (f" از برند {c['brand']}" if c["brand"] else "")
+                     + " پیدا نشد؛ نزدیک‌ترین گزینه‌ها آمده‌اند.")
 
     cards = []
     for pid, row in top.iterrows():
         evidence = _supporting_review(int(pid), search_text)
         cards.append(_card(int(pid), row, pool_median, evidence))
     return {"mode": mode, "query": query, "constraints": c, "products": cards, "notes": notes,
+            "exact_match": bool(exact),
             "candidates": int(len(cands)), "after_filters": int(len(filt)),
             "latency_s": round(time.perf_counter() - start, 2), "usage": llm.usage()}
 

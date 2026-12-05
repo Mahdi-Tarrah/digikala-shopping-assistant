@@ -54,3 +54,27 @@ def test_bm25_prefers_matching_document():
     index = BM25([["کیف", "دوشی"], ["کفش", "ورزشی"], ["کیف", "پول"]])
     scores = index.scores(["کیف", "دوشی"])
     assert scores.argmax() == 0 and scores[1] == 0
+
+
+def test_accessories_dropped_unless_requested():
+    import pandas as pd
+    from dka.discover import _drop_accessories
+    titles = ["ماشین ریش تراش مدل A", "تیغ و توری ریش تراش", "ماشین اصلاح صورت B", "ماشین ریش تراش C",
+              "ماشین ریش تراش D", "ماشین ریش تراش E", "پک تیغ یدک ریش تراش"]
+    cands = pd.DataFrame({"title": titles})
+    kept = _drop_accessories(cands, "یه ریش تراش خوب می‌خوام")["title"].tolist()
+    assert "تیغ و توری ریش تراش" not in kept and "ماشین اصلاح صورت B" in kept
+    asked = _drop_accessories(cands, "تیغ یدک ریش تراش می‌خوام")["title"].tolist()
+    assert "پک تیغ یدک ریش تراش" in asked
+
+
+def test_router_sends_category_brand_questions_to_manager():
+    from dka.router import route
+    assert route("برندهای عطر مردانه رو از نظر رضایت مقایسه کن", use_llm=False)["task"] == "manager"
+    assert route("ضد آفتاب سینره رو با ایمجز مقایسه کن", use_llm=False)["task"] == "compare"
+
+
+def test_qa_top_hint_names_the_top_aspect():
+    from dka.qa import _top_hint
+    f = {"top_complained": [{"aspect": "قیمت", "reviews": 12, "share_pct": 30.0}]}
+    assert "قیمت" in _top_hint("complaints", f) and _top_hint("general", f) == ""

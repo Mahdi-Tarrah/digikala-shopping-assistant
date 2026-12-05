@@ -41,15 +41,15 @@ MODELS_DIR = Path(env("MODELS_DIR", str(ROOT / "models")))
 # Any OpenAI-compatible endpoint works: a hosted API, a local Ollama server
 # (http://localhost:11434/v1) or vLLM.
 LLM_BASE_URL = env("LLM_BASE_URL", "http://localhost:11434/v1")
-LLM_MODEL = env("LLM_MODEL", "nvidia/nemotron-3-ultra-550b-a55b")
-JUDGE_MODEL = env("JUDGE_MODEL", "gemma4:12b")
+LLM_MODEL = env("LLM_MODEL", "gemma4:12b")
+JUDGE_MODEL = env("JUDGE_MODEL", "qwen3.6:35b-a3b")
 # Small, fast model for short structured jobs (query parsing, routing).
-ROUTER_MODEL = env("ROUTER_MODEL", "nvidia/nemotron-3-ultra-550b-a55b")
+ROUTER_MODEL = env("ROUTER_MODEL", LLM_MODEL)
 LLM_MAX_CONCURRENCY = int(env("LLM_MAX_CONCURRENCY", "4"))
 
 # Reference price for the cost report (USD per 1M tokens, input / output).
-# The endpoint used for the reported runs is free, so cost is reported in
-# tokens and converted at a typical small hosted model price.
+# The reported runs used local models (free), so cost is reported in tokens
+# and converted at a typical small hosted model price.
 PRICE_IN = float(env("PRICE_IN_PER_M", "0.15"))
 PRICE_OUT = float(env("PRICE_OUT_PER_M", "0.60"))
 

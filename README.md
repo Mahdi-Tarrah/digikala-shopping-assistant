@@ -34,7 +34,7 @@ whose gold answers are computed from the data.
 <table>
 <tr>
 <td width="25%" align="center"><h3>100%</h3><sub><b>key finding right</b><br>manager analytics, 25 questions<br>(zero-shot baseline: 56%)</sub></td>
-<td width="25%" align="center"><h3>44% → 99%</h3><sub><b>numbers found in the data</b><br>manager reports<br>baseline → full system</sub></td>
+<td width="25%" align="center"><h3>64% → 99%</h3><sub><b>numbers found in the data</b><br>manager reports<br>baseline → full system</sub></td>
 <td width="25%" align="center"><h3>96%</h3><sub><b>citations really supported</b><br>review QA, judged point by point<br>(100% valid ids by code)</sub></td>
 <td width="25%" align="center"><h3>0.739</h3><sub><b>Macro F1</b>, recommendation<br>100k test reviews, Yalda + LoRA<br>(TF-IDF 0.706, majority 0.295)</sub></td>
 </tr>
@@ -43,9 +43,9 @@ whose gold answers are computed from the data.
 | Capability | Baseline (zero-shot) | Full system |
 |---|---|---|
 | **Discover** | 54% relevant in top 5, 70% meet the constraints | **85%** relevant, **100%** meet price / brand / budget, higher buyer satisfaction (Wilson 0.66 → 0.80) |
-| **Ask about a product** | no citations; top aspect named 81% | **100%** valid citations, **96%** supported by the cited reviews, top aspect named **100%**, faithfulness 4.25 → **4.31** / 5 |
-| **Compare** | right winner on clear pairs 20%, warns on thin data 40% | right winner **100%**, never overclaims on ties, warns on thin data **100%**, faithfulness 3.7 → **4.9** / 5 |
-| **Manager analytics** | 56% key finding, 44% of numbers real, 14 s | **100%** key finding, **99%** numbers real, right analysis and category 100%, **6 s** |
+| **Ask about a product** | no citations; top aspect named 81% | **100%** valid citations, **96%** supported by the cited reviews, top aspect named **100%**, judged faithfulness on par (4.25 vs 4.12) |
+| **Compare** | right winner on clear pairs 20%, warns on thin data 40% | right winner **100%**, never overclaims on ties, warns on thin data **100%**, faithfulness 3.85 → **4.90** / 5 |
+| **Manager analytics** | 56% key finding, 64% of numbers real, 14 s | **100%** key finding, **99%** numbers real, right analysis and category 100%, **6 s** |
 | **Recommendation** | majority class 0.295 Macro F1 | **0.739** (Yalda + LoRA), TF-IDF 0.706 |
 
 All numbers come from fixed question sets with gold answers computed from the data;
@@ -132,7 +132,7 @@ products.
 | Filter | price range, brand; "cheap" = at or below the median price of the matching products **and** of the category | a cheap bag and a cheap laptop are different numbers |
 | Rank | relevance + **Wilson lower bound** of the recommendation share (+ a little popularity) | 9/10 "yes" should not beat 180/200 |
 | Diversify | at most two products of the same kind (first two title words) | "a few useful travel items" should not be five near-identical bags |
-| Explain | reasons computed by code + the best-matching positive review id per product | every suggestion is backed by buyers |
+| Explain | reasons computed by code + the best-matching positive review id per product; a note when no product matches the request exactly (e.g. a brand that does not make that item) | every suggestion is backed by buyers, and the user is told when the closest option is not an exact match |
 
 ### 2 · Ask about a product
 
@@ -143,7 +143,9 @@ vectors of the product's reviews (computed once per product and cached) pick the
 best answer the question, restricted to reviews with a complaint for complaint questions
 and with praise for praise questions. The model must return JSON
 in which every point lists the review ids that say it; ids that were not shown, or belong
-to another product, are dropped, and numbers that are not in the statistics are flagged.
+to another product, are dropped; a point that shares no content word with any review it cites
+is dropped too (the citation cannot be its source); numbers that are not in the statistics
+are flagged.
 
 ### 3 · Compare
 
@@ -201,12 +203,12 @@ at a time.
 |---|---|---|
 | Relevant products in top 5 (judge) | 54% | **85%** |
 | Returned products meeting price / brand / budget | 70% | **100%** |
-| Mean recommendation share of results | 90.88 | **91.45** |
-| Mean Wilson satisfaction of results | 0.66 | **0.80** |
-| Latency p50 | 0.0 s | **1.5 s** |
-| Latency p95 | 0.0 s | **1.9 s** |
+| Mean recommendation share of results | 90.88 | **91.56** |
+| Mean Wilson satisfaction of results | 0.66 | **0.79** |
+| Latency p50 | 0.0 s | **1.6 s** |
+| Latency p95 | 0.0 s | **10.6 s** |
 | Tokens in / answer | 0 | **516** |
-| Tokens out / answer | 0 | **77** |
+| Tokens out / answer | 0 | **80** |
 | Cost per 1,000 answers | $0.00 | **$0.12** |
 
 ### Ask about a product (32 questions, 8 products × 4 question types)
@@ -215,16 +217,16 @@ at a time.
 |---|---|---|
 | Valid citations (code) | – | **100%** |
 | Cited reviews really support the point (judge) | – | **96%** |
-| Numbers found in the data (code) | 100% | **95%** |
+| Numbers found in the data (code) | 100% | **100%** |
 | Top aspect from the data mentioned | 81% | **100%** |
 | Judge: relevance (1–5) | 5.00 | **5.00** |
 | Judge: usefulness (1–5) | 4.19 | **4.00** |
-| Judge: faithfulness (1–5) | 4.25 | **4.31** |
+| Judge: faithfulness (1–5) | 4.25 | **4.12** |
 | Latency p50 | 5.7 s | **8.0 s** |
 | Latency p95 | 9.4 s | **10.0 s** |
 | Tokens in / answer | 431 | **1,718** |
-| Tokens out / answer | 296 | **427** |
-| Cost per 1,000 answers | $0.24 | **$0.51** |
+| Tokens out / answer | 296 | **432** |
+| Cost per 1,000 answers | $0.24 | **$0.52** |
 
 ### Compare (20 pairs: clear winner, near tie, one aspect, almost no reviews)
 
@@ -236,12 +238,12 @@ at a time.
 | Valid citations (code) | – | **100%** |
 | Numbers found in the data (code) | 90% | **100%** |
 | Judge: relevance (1–5) | 4.95 | **5.00** |
-| Judge: usefulness (1–5) | 4.25 | **4.20** |
-| Judge: faithfulness (1–5) | 3.70 | **4.90** |
-| Latency p50 | 16.1 s | **11.1 s** |
-| Latency p95 | 19.1 s | **20.7 s** |
+| Judge: usefulness (1–5) | 4.25 | **4.25** |
+| Judge: faithfulness (1–5) | 3.85 | **4.90** |
+| Latency p50 | 16.0 s | **11.0 s** |
+| Latency p95 | 29.2 s | **25.1 s** |
 | Tokens in / answer | 754 | **2,490** |
-| Tokens out / answer | 822 | **590** |
+| Tokens out / answer | 822 | **591** |
 | Cost per 1,000 answers | $0.61 | **$0.73** |
 
 ### Manager analytics (25 questions + 3 the data cannot answer)
@@ -252,7 +254,7 @@ at a time.
 | Right category | – | **100%** |
 | Refuses questions the data cannot answer | – | **100%** |
 | Key finding from the data stated | 56% | **100%** |
-| Numbers found in the data (code) | 44% | **99%** |
+| Numbers found in the data (code) | 64% | **99%** |
 | Judge: relevance (1–5) | 3.16 | **4.96** |
 | Judge: usefulness (1–5) | 2.48 | **4.32** |
 | Judge: faithfulness (1–5) | 1.36 | **4.16** |
@@ -271,6 +273,12 @@ frequent complaint" is not the most frequent one (it named the true top aspect 8
 time, the full system 100%). Grounded answers cost more input tokens (statistics and evidence
 are sent along), yet manager answers are **faster and cheaper** because a table of numbers
 replaces 150 raw reviews.
+
+Judge scores move between runs of the same system (QA faithfulness was 4.31 in one run and
+4.12 in the next, with the same generator settings); differences under ~0.2 on these set sizes
+are noise. The code-checked metrics (citations, numbers, winners, key findings) are stable.
+The discovery p95 comes from two slow requests (11 s and 27 s; the run starts by loading the
+model); the other 28 took at most 4.1 s.
 
 ### Retrieval: which search wins
 
@@ -300,8 +308,14 @@ perfume, a category-level question sent to product comparison), is now settled b
 
 No human labels were collected, so the judge was checked two ways.
 
-* **Against code.** 9 answers contain a number the code could not find in the data; the judge
-  gave them a mean faithfulness of **2.56**, against **4.29** for the 76 answers whose numbers
+* **Human check, ready to run.** `python -m dka.eval.human sheet` writes
+  [results/human/sheet.csv](results/human/sheet.csv): 40 answers (20 baseline, 20 full,
+  shuffled, system hidden), each with the question, the facts computed from the data and the
+  answer. A person fills usefulness and faithfulness (1–5); `python -m dka.eval.human score`
+  reports the rank correlation and within-one-point agreement with the judge and the human
+  means of baseline vs full. It has not been filled yet, so no human numbers are reported.
+* **Against code.** 7 answers contain a number the code could not find in the data; the judge
+  gave them a mean faithfulness of **2.86**, against **4.34** for the 70 answers whose numbers
   all match. It does see wrong numbers, though not all of them, which is why numbers and
   citations are scored by code and the judge only adds what code cannot check.
 * **Against a judge from the generator's family.** Gemma 4 12B (the generator) re-scored 36
@@ -397,7 +411,8 @@ Real failures from the runs, what caused them and what was done.
 | "Cheap" mantou above the category's median price | "cheap" meant only "below the median of the matched products" | cheap = below both medians (matched products and category). Constraint pass: 95% → **100%** |
 | A brand request («شامپو … برند گلیس») returned other brands | the category step removed the brand's products | brand matches are taken from the wider candidate set |
 | The earring's top complaint (comfort) was missed because the ten retrieved reviews talked about quality | the model followed the reviews, not the statistics | the top computed aspect is passed explicitly and the summary must start with it. Top aspect named: 94% → **100%** |
-| QA answers repeated themselves and stated one buyer's remark as a product fact (judge faithfulness 3.6) | prompt did not ask for attribution | points must say "one buyer / several buyers", the summary must not repeat the points. Faithfulness → **4.31**, above the baseline |
+| QA answers repeated themselves and stated one buyer's remark as a product fact (judge faithfulness 3.6) | prompt did not ask for attribution | points must say "one buyer / several buyers", the summary must not repeat the points. Faithfulness 3.6 → **4.1–4.3** over two runs (baseline 4.25) |
+| "بالای ۸۲ درصد" for 82.6% was flagged as an invented number | the check accepted only rounding to the nearest integer | whole numbers within one point of a computed value pass (82.6% → "82" or "83"); stored answers were rescored, comparisons re-run |
 | «برندهای عطر مردانه رو … مقایسه کن» routed to product comparison | the message matched both rules | "compare" + "brands of a category" → manager analytics. Router: 39 → **40 / 40** |
 
 **Still open**
@@ -406,8 +421,9 @@ Real failures from the runs, what caused them and what was done.
   shampoo at all, so «شامپو ضد شوره برند گلیس» returns Gliss shampoos that are not
   anti-dandruff (honouring the brand, judged not relevant). The system should say "no exact
   match, closest options" instead of silently relaxing the product.
-* **Synthesis beyond the evidence.** 5 of 130 QA points (4%) were judged unsupported by
-  their cited reviews.
+* **Synthesis beyond the evidence.** 5 of 120 QA points (4%) were judged unsupported by
+  their cited reviews. The new word-overlap check removes points that share nothing with
+  their reviews, but not a point that uses the review's words to say more than it does.
 * **Round-number summaries are flagged as unsupported.** "most brands are above 90%" is
   true-ish but 90 is not a computed number, so the check flags it and the app shows a warning.
   Strict on purpose; it costs a few false alarms.
@@ -456,6 +472,8 @@ manager.ask("پرتکرارترین شکایت کاربران در دسته‌ی
 python -m dka.eval.sets                                       # fixed question sets
 python -m dka.eval.run router manager compare qa retrieval discover search
 python -m dka.eval.judge_check && python scripts/bench.py && python -m dka.eval.report
+python -m dka.eval.human sheet     # blind sheet of 40 answers for a human rater
+python -m dka.eval.human score     # agreement with the judge, once the sheet is filled
 pytest
 ```
 

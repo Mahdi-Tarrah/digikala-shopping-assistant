@@ -5,7 +5,7 @@
 set -e
 export PYTHONPATH=src
 export LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=gemma4:12b ROUTER_MODEL=gemma4:12b LLM_REASONING=none
-export JUDGE_BASE_URL=http://localhost:11434/v1 JUDGE_MODEL=${JUDGE_MODEL:-archive/qwen3.6:35b-a3b} JUDGE_REASONING=none
+export JUDGE_BASE_URL=http://localhost:11434/v1 JUDGE_MODEL=${JUDGE_MODEL:-qwen3.6:35b-a3b} JUDGE_REASONING=none
 
 python -m dka.eval.sets
 python -m dka.eval.run router manager compare qa discover retrieval search --defer-judge --workers 2

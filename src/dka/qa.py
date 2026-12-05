@@ -20,9 +20,12 @@ import pandas as pd
 from . import llm, prompts, reviews, stats
 from .aspects import LABELS, aspect_counts, phrase_aspects
 from .grounding import citation_check, number_grounding
-from .text import normalize_fa
+from .text import normalize_fa, tokens
 
 EVIDENCE_K = 10
+# words every point may contain without saying anything about the reviews
+_GENERIC = set(tokens("محصول کالا خریدار خریداران کاربر کاربران چند یکی برخی گفته اند نظر نظرات "
+                      "دارد است بود شده کرده اند خیلی بسیار"))
 
 _COMPLAINT = re.compile(r"ایراد|مشکل|عیب|بدی|شکایت|ضعف|منفی|ناراضی|نارضایتی|خراب|بد ")
 _PRAISE = re.compile(r"(?<!نا)راضی|خوبی|مثبت|دوست|قوت|مزیت|تعریف|محاسن|(?<!نا)رضایت")
@@ -113,19 +116,27 @@ def answer(product, question: str, mode: str = "full", seed: int = 0) -> dict:
             top_hint=_top_hint(qtype, f))}],
         task="qa_full")
 
-    points, cited, invalid = [], [], []
+    points, cited, invalid, unrelated = [], [], [], 0
+    texts = {int(r.comment_id): set(tokens(r.text)) for r in ev.itertuples()}
     for p in raw.get("points") or []:
         ids = [int(i) for i in p.get("comment_ids") or [] if str(i).lstrip("-").isdigit()]
         good = [i for i in ids if i in allowed]
         invalid += [i for i in ids if i not in allowed]
         cited += ids
+        # A point must share at least one content word with a review it cites;
+        # otherwise the citation cannot be what the point is based on.
+        words = set(tokens(p.get("text") or "")) - _GENERIC
+        if good and words and not any(words & texts.get(i, set()) for i in good):
+            unrelated += 1
+            continue
         if good and p.get("text"):
             points.append({"text": p["text"], "polarity": p.get("polarity", "neutral"),
                            "comment_ids": good})
     text = " ".join([raw.get("answer") or ""] + [p["text"] for p in points] + [raw.get("verdict") or ""])
     checks = {"numbers": number_grounding(text, f),
               "citations": citation_check(cited, allowed),
-              "dropped_points": len(raw.get("points") or []) - len(points)}
+              "dropped_points": len(raw.get("points") or []) - len(points),
+              "dropped_unrelated_citations": unrelated}
     used = {i for p in points for i in p["comment_ids"]}
     return {"mode": mode, "product_id": pid, "title": f["title"], "question": question,
             "question_type": qtype, "aspects": [LABELS[a] for a in aspects],

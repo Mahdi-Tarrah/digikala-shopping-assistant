@@ -52,7 +52,8 @@ def collect_numbers(obj) -> set[float]:
 def _supported(x: float, facts: set[float]) -> bool:
     for f in facts:
         tol = max(0.06, abs(f) * 0.006)  # rounding: 81.9 -> 82, 4.18 -> 4.2
-        if abs(x - f) <= tol or abs(x - round(f)) < 1e-9:
+        # whole-number rounding either way: 82.6% may be written "83%" or "over 82%"
+        if abs(x - f) <= tol or (x.is_integer() and abs(x - f) < 1):
             return True
         if f >= 1000 and abs(x * 1000 - f) <= f * 0.01:  # "1,810 هزار تومان"
             return True
