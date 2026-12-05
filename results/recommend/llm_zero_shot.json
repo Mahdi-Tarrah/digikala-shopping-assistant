@@ -1,0 +1,21 @@
+{
+ "model": "llm_zero_shot (gemma4:12b)",
+ "n_test": 1000,
+ "macro_f1_test": 0.6079,
+ "accuracy_test": 0.845,
+ "per_class_f1": {
+  "recommended": 0.9353,
+  "not_recommended": 0.6513,
+  "no_idea": 0.237
+ },
+ "seconds_per_review": 0.281,
+ "llm_calls": 0,
+ "cached_calls": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "llm_latency_s": 0,
+ "queue_s": 0,
+ "cost_usd": 0.0,
+ "tfidf_logreg_macro_f1_same_reviews": 0.7214,
+ "yalda_lora_macro_f1_same_reviews": 0.7486
+}

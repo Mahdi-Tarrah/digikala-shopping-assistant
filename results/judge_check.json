@@ -1,0 +1,24 @@
+{
+ "judge_vs_code": {
+  "answers_with_unsupported_numbers": 9,
+  "mean_faithfulness_when_numbers_wrong": 2.56,
+  "answers_with_all_numbers_right": 76,
+  "mean_faithfulness_when_numbers_right": 4.29
+ },
+ "second_judge": {
+  "model_first": "archive/qwen3.6:35b-a3b",
+  "model_second": "gemma4:12b",
+  "n": 36,
+  "spearman_relevance_plus_usefulness": NaN,
+  "p_value": NaN,
+  "within_one_point": 0.944,
+  "mean_first": {
+   "baseline": 8.95,
+   "full": 9.18
+  },
+  "mean_second": {
+   "baseline": 10.0,
+   "full": 10.0
+  }
+ }
+}

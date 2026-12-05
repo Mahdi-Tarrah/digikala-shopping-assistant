@@ -246,7 +246,7 @@ pre.json{direction:ltr;text-align:left;background:var(--bg);border:1px solid var
       <div class="note" style="margin-top:12px">curl</div>
       <pre class="json" id="ccurl" style="max-height:140px"></pre>
       <div class="note" style="margin-top:12px" id="cstat">پاسخ</div>
-      <pre class="json" id="cout">—</pre>
+      <pre class="json" id="kout">—</pre>
     </div>
   </div>
 </section>
@@ -435,11 +435,11 @@ function renderCurl(){const {m,p}=endpoint(); let body; try{body=JSON.parse($('#
   $('#ccurl').textContent=lines.join('\n')}
 function loadExample(){const {p}=endpoint(); $('#cbody').value=JSON.stringify(EXAMPLES[p],null,2); renderCurl()}
 $('#cend').onchange=loadExample; $('#cbody').oninput=renderCurl;
-$('#csend').onclick=async()=>{const {m,p}=endpoint(); let body; try{body=JSON.parse($('#cbody').value||'{}')}catch(e){$('#cout').textContent='JSON نامعتبر: '+e.message;return}
+$('#csend').onclick=async()=>{const {m,p}=endpoint(); let body; try{body=JSON.parse($('#cbody').value||'{}')}catch(e){$('#kout').textContent='JSON نامعتبر: '+e.message;return}
   $('#csend').disabled=true; $('#cstat').textContent='در حال ارسال…'; const t=performance.now();
   try{const r=m==='GET'?await api(p+'?q='+encodeURIComponent(body.q||'')):await api(p,body);
-    $('#cstat').textContent=`پاسخ · ${fa(((performance.now()-t)/1000).toFixed(1))} ثانیه`; $('#cout').textContent=JSON.stringify(r,null,2);
-  }catch(e){$('#cstat').textContent='خطا'; $('#cout').textContent=e.message}
+    $('#cstat').textContent=`پاسخ · ${fa(((performance.now()-t)/1000).toFixed(1))} ثانیه`; $('#kout').textContent=JSON.stringify(r,null,2);
+  }catch(e){$('#cstat').textContent='خطا'; $('#kout').textContent=e.message}
   $('#csend').disabled=false};
 fillCfg(); loadExample();
 </script>

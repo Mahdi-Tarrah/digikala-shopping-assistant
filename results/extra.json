@@ -1,0 +1,22 @@
+{
+ "latency": {
+  "answer_cache": {
+   "first_pass": {
+    "median_latency_s": 8.36,
+    "tokens": 10550
+   },
+   "second_pass": {
+    "median_latency_s": 0.01,
+    "tokens": 0
+   }
+  },
+  "review_vectors": {
+   "first_question_s": 1.021,
+   "cached_vectors_s": 0.018
+  },
+  "product_search": {
+   "bm25_ms": 0.5,
+   "hybrid_ms": 29.4
+  }
+ }
+}

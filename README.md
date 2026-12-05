@@ -31,14 +31,32 @@ whose gold answers are computed from the data.
 
 ## Results at a glance
 
-⟪GLANCE⟫
+<table>
+<tr>
+<td width="25%" align="center"><h3>100%</h3><sub><b>key finding right</b><br>manager analytics, 25 questions<br>(zero-shot baseline: 56%)</sub></td>
+<td width="25%" align="center"><h3>44% → 99%</h3><sub><b>numbers found in the data</b><br>manager reports<br>baseline → full system</sub></td>
+<td width="25%" align="center"><h3>98%</h3><sub><b>citations really supported</b><br>review QA, judged point by point<br>(100% valid ids by code)</sub></td>
+<td width="25%" align="center"><h3>0.739</h3><sub><b>Macro F1</b>, recommendation<br>100k test reviews, Yalda + LoRA<br>(TF-IDF 0.706, majority 0.295)</sub></td>
+</tr>
+</table>
+
+| Capability | Baseline (zero-shot) | Full system |
+|---|---|---|
+| **Discover** | 54% relevant in top 5, 70% meet the constraints | **78%** relevant, **95%** meet price / brand / budget, higher buyer satisfaction (Wilson 0.66 → 0.82) |
+| **Ask about a product** | no citations; top aspect named 81% | **100%** valid citations, **98%** supported by the cited reviews, top aspect named **94%** |
+| **Compare** | right winner on clear pairs 20%, warns on thin data 40% | right winner **100%**, never overclaims on ties, warns on thin data **100%**, faithfulness 3.7 → **4.9** / 5 |
+| **Manager analytics** | 56% key finding, 44% of numbers real, 14 s | **100%** key finding, **99%** numbers real, right analysis and category 100%, **6 s** |
+| **Recommendation** | majority class 0.295 Macro F1 | **0.739** (Yalda + LoRA), TF-IDF 0.706 |
+
+All numbers come from fixed question sets with gold answers computed from the data;
+generator Gemma 4 12B, judge Qwen 3.6 35B-A3B (another model family), both run locally.
 
 ## The app
 
 `python -m dka.server` starts a FastAPI backend and a one-page right-to-left interface.
 Each answer shows its latency, token use, how many of its numbers matched the data and
 how many of its citations are valid. The recordings below are the real app on the real
-data (model: Nemotron 3 Ultra through a free OpenAI-compatible endpoint).
+data, with Gemma 4 12B served locally by Ollama as the language model.
 
 <table>
 <tr><td width="50%"><b>Discover</b>: the request is turned into constraints (product,
@@ -147,10 +165,9 @@ the report from these numbers only.
 
 ### One entry point
 
-The router also sends a free message to the right part. Rules settle
-⟪ROUTER_RULES⟫ of the test messages with ⟪ROUTER_RULES_ACC⟫ precision; with the LLM
-fallback ⟪ROUTER_FULL⟫ are routed correctly, and three quarters of the messages cost no
-model call.
+The router also sends a free message to the right part. Rules settle 75% of the test
+messages with 100% precision and no model call; with the LLM fallback 39 of 40 are routed
+correctly.
 
 ## Evaluation
 
@@ -168,11 +185,146 @@ questions: a **baseline** (zero-shot: the question plus a random sample of revie
 | Latency | end-to-end time per answer, median and 95th percentile, with the free tier's rate-limit waiting removed |
 | Cost | tokens per answer from the call log, priced at a typical small hosted model (USD 0.15 / 0.60 per 1M input / output tokens); the runs themselves used a free endpoint |
 
-The judge is **Gemma 4 12B running locally** (a different model family from the
-generator, so it does not reward its own style, and free of the hosted rate limit). How far
-it can be trusted is measured in [Judge check](#how-far-can-the-judge-be-trusted).
+**Models.** Everything was evaluated on one RTX 3060 with Ollama: **Gemma 4 12B** generates
+(and parses requests and routes), **Qwen 3.6 35B-A3B** judges. Different families, so the
+judge does not reward its own style; the judge runs after generation so the two never compete
+for GPU memory (`--defer-judge`, `--judge-pending`). The free hosted endpoint first planned
+for the runs allows about 8 requests a minute and in practice returned one answer a minute
+with frequent 429 / 504 errors, which made ~600 evaluated answers impractical; the code is
+endpoint-agnostic and the hosted model works in the app. Latency is measured with one request
+at a time.
 
-⟪EVAL_TABLES⟫
+### Discover (30 requests)
+
+| Metric | Baseline | Full system |
+|---|---|---|
+| Relevant products in top 5 (judge) | 54% | **78%** |
+| Returned products meeting price / brand / budget | 70% | **95%** |
+| Mean recommendation share of results | 90.88 | **93.22** |
+| Mean Wilson satisfaction of results | 0.66 | **0.82** |
+| Latency p50 | 0.0 s | **1.1 s** |
+| Latency p95 | 0.0 s | **3.1 s** |
+| Tokens in / answer | 0 | **366** |
+| Tokens out / answer | 0 | **55** |
+| Cost per 1,000 answers | $0.00 | **$0.09** |
+
+### Ask about a product (32 questions, 8 products × 4 question types)
+
+| Metric | Baseline | Full system |
+|---|---|---|
+| Valid citations (code) | – | **100%** |
+| Cited reviews really support the point (judge) | – | **98%** |
+| Numbers found in the data (code) | 100% | **100%** |
+| Top aspect from the data mentioned | 81% | **94%** |
+| Judge: relevance (1–5) | 5.00 | **5.00** |
+| Judge: usefulness (1–5) | 4.19 | **4.00** |
+| Judge: faithfulness (1–5) | 4.25 | **4.00** |
+| Latency p50 | 5.7 s | **7.2 s** |
+| Latency p95 | 9.4 s | **9.0 s** |
+| Tokens in / answer | 431 | **1,544** |
+| Tokens out / answer | 296 | **374** |
+| Cost per 1,000 answers | $0.24 | **$0.46** |
+
+### Compare (20 pairs: clear winner, near tie, one aspect, almost no reviews)
+
+| Metric | Baseline | Full system |
+|---|---|---|
+| Right winner on clear pairs | 20% | **100%** |
+| No confident winner on near ties | 100% | **100%** |
+| Warns when one product has almost no reviews | 40% | **100%** |
+| Valid citations (code) | – | **100%** |
+| Numbers found in the data (code) | 90% | **100%** |
+| Judge: relevance (1–5) | 4.95 | **5.00** |
+| Judge: usefulness (1–5) | 4.25 | **4.20** |
+| Judge: faithfulness (1–5) | 3.70 | **4.90** |
+| Latency p50 | 16.1 s | **11.1 s** |
+| Latency p95 | 19.1 s | **20.7 s** |
+| Tokens in / answer | 754 | **2,490** |
+| Tokens out / answer | 822 | **590** |
+| Cost per 1,000 answers | $0.61 | **$0.73** |
+
+### Manager analytics (25 questions + 3 the data cannot answer)
+
+| Metric | Baseline | Full system |
+|---|---|---|
+| Right analysis chosen | – | **100%** |
+| Right category | – | **100%** |
+| Refuses questions the data cannot answer | – | **100%** |
+| Key finding from the data stated | 56% | **100%** |
+| Numbers found in the data (code) | 44% | **99%** |
+| Judge: relevance (1–5) | 3.16 | **4.96** |
+| Judge: usefulness (1–5) | 2.48 | **4.32** |
+| Judge: faithfulness (1–5) | 1.36 | **4.16** |
+| Latency p50 | 14.4 s | **6.3 s** |
+| Latency p95 | 18.6 s | **8.5 s** |
+| Tokens in / answer | 2,603 | **1,166** |
+| Tokens out / answer | 610 | **285** |
+| Cost per 1,000 answers | $0.76 | **$0.35** |
+
+**Reading the tables.** The full system wins where the task has a checkable answer: the
+right winner, no winner on a tie, a warning on thin data, the real key finding, real numbers.
+On open answers the judge sees the two as about equally relevant and useful (QA usefulness
+4.19 vs 4.00), which says as much about the judge as about the answers: a fluent baseline
+answer built from 20 random reviews reads well, and the judge cannot check that its "most
+frequent complaint" is not the most frequent one (it named the true top aspect 81% of the
+time, the full system 94%). Grounded answers cost more input tokens (statistics and evidence
+are sent along), yet manager answers are **faster and cheaper** because a table of numbers
+replaces 150 raw reviews.
+
+### Retrieval: which search wins
+
+The judge labelled every retrieved item relevant or not.
+
+| Retriever | Products, relevant in top 5 (30 requests) | Reviews, relevant in top 8 (32 questions) |
+|---|---|---|
+| BM25 (words) | 57% | 77% |
+| BM25 + Yalda, Reciprocal Rank Fusion | 65% | 79% |
+| **Yalda vectors** | **79%** | **83%** |
+
+The plan was hybrid search. The measurement said otherwise: Persian product titles share many
+generic words ("مدل", "کد", "مناسب"), so BM25 drags in wrong products and equal-weight fusion
+inherits part of that noise. Vectors became the default for both product and review search;
+BM25 remains the fallback when vectors are not built. (The choice was made on these same
+sets, so the winning margin is slightly optimistic.)
+
+### Router
+
+On 40 messages written in varied styles (10 per task), rules settle **75%** with **100%**
+precision and no model call; with the LLM fallback **39 / 40** are routed correctly. The miss:
+«برندهای عطر مردانه رو از نظر رضایت مقایسه کن» (compare the brands of men's perfume) matched
+both the "compare" and the "manager" rules, and the LLM picked product comparison; it is a
+category-level brand question.
+
+### How far can the judge be trusted?
+
+No human labels were collected, so the judge was checked two ways.
+
+* **Against code.** 9 answers contain a number the code could not find in the data; the judge
+  gave them a mean faithfulness of **2.56**, against **4.29** for the 76 answers whose numbers
+  all match. It does see wrong numbers, though not all of them, which is why numbers and
+  citations are scored by code and the judge only adds what code cannot check.
+* **Against a judge from the generator's family.** Gemma 4 12B (the generator) re-scored 36
+  random answers. It gave **every answer the maximum**, baseline and full alike, so its scores
+  carry no ranking information (rank correlation undefined; 94% within one point of Qwen only
+  because Qwen's scores are high too). That is the self-preference and leniency problem the
+  separate-family judge exists to avoid.
+* **Known blind spots** (see failures): before it received the computed verdict and prices in
+  toman, the judge penalised correct answers for a "wrong currency conversion"; it rewards
+  fluent answers and cannot tell whether "the most frequent complaint" is really the most
+  frequent one.
+
+### Latency in different scenarios
+
+| Scenario | Result |
+|---|---|
+| Six mixed questions, first time → asked again (SQLite answer cache) | median **8.4 s → 0.01 s**, 10,550 → 0 tokens |
+| First question about a product (embed ~200 reviews on the GPU) → next question | **1.02 s → 0.02 s** of retrieval |
+| Product search over 147,711 products | BM25 0.5 ms · vectors + BM25 29 ms |
+| Recommendation prediction | TF-IDF 0.001 ms · Yalda + LoRA 4.5 ms · LLM zero-shot 280 ms per review |
+| Manager answer, baseline → full | **14.4 s → 6.3 s** (a table of numbers replaces 150 raw reviews) |
+
+Most of an answer's time is the language model writing; retrieval and statistics take
+milliseconds to about a second, so a faster or cached model is where latency is won.
 
 ## Recommendation prediction
 
@@ -195,7 +347,12 @@ Details: [docs/RECOMMENDATION.md](docs/RECOMMENDATION.md).
 | **Yalda + LoRA**, 150k reviews, 1.7% of weights trained | **0.739** | **0.940** | **0.762** | **0.516** | **0.871** |
 | Blend of both (weight chosen on validation) | 0.741 | 0.941 | 0.763 | 0.520 | 0.871 |
 
-⟪ZEROSHOT⟫
+**Does a trained model beat simply asking an LLM?** On the first 1,000 test reviews (same
+natural mix), Gemma 4 12B asked zero-shot for the label reaches **Macro F1 0.608** (F1 for
+`no_idea` only 0.24), against **0.749** for Yalda + LoRA and 0.721 for TF-IDF on the same
+reviews. It is also ~60× slower (0.28 s per review on the same GPU vs ~4.5 ms) and costs about
+124 input tokens per review. Its weak spot is the same as everyone's, `no_idea`, but much
+worse: what users mean by "no idea" is learned from labels, not from general language.
 
 * The fine-tuned model beats the strong linear baseline by **+3.3 points** of Macro F1 while
   seeing less than half of its training data. The gain is largest on the hard classes:
@@ -223,7 +380,43 @@ Details: [docs/RECOMMENDATION.md](docs/RECOMMENDATION.md).
 
 ## Failure analysis
 
-⟪FAILURES⟫
+Real failures from the runs, what caused them and what was done.
+
+**Fixed during development (found by the evaluation)**
+
+| Failure | Cause | Fix |
+|---|---|---|
+| The brief's own example «یک کیف برای استفاده‌ی روزمره…» returned daily-use **shampoo** and everyday **shoes** | product and use case were searched as one string, so "روزمره / استفاده" outweighed "کیف"; the parser also returned just "کیف" | search with the product only, let the use case re-rank (30%), ask the parser for the specific common product ("کیف دوشی"); in the final run: five shoulder bags at or below the median price, 83–100% recommended |
+| "a few travel items" returned five near-identical travel bags | ranking had no notion of variety | at most two products of the same kind |
+| «نظر کاربران درباره‌شون» matched the brand **شون** | brand names that are also common words | short brand names need the word "برند" or the LLM's agreement |
+| Comparison winner declared on a 2-point gap; a 20-point gap called "under 3 points" | the model compared percentages itself | the gap and the close-call flag are computed by code and passed in; the model may not overrule them |
+| Citation support scored 0% for every answer | an evaluation bug: review ids became strings when the judge's inputs were stored as JSON, so the judge saw no review text | ids converted back; a sanity check on implausible metrics caught it before reporting |
+| Hybrid search planned as the default | measured: BM25 noise from generic title words | vectors by default ([Retrieval](#retrieval-which-search-wins)) |
+
+**Still open**
+
+* **Accessories instead of the product.** "ریش تراش" (shaver) also returns spare blades and
+  beard combs; "مسواک اورال-بی" returns refill heads; "مانتو ارزون" returns *fabric for* a mantou,
+  which the "cheap" filter favours because fabric is cheaper. Titles of accessories are close to
+  the product in embedding space. A small accessory detector (یدک، تیغ، توری، پارچه، کاور) or a
+  reranker that sees the category tree is the next step; these requests are most of the 22%
+  of top-5 results the judge rejected.
+* **"Cheap" is relative to the matched products.** For mantou, 3 of 5 results were above the
+  category median price although they were below the median of the matched products. The two
+  definitions disagree when the match pool is skewed.
+* **The top complaint can be missed when retrieved reviews disagree with the statistics.** For an
+  earring, the most frequent complaint in all reviews is comfort, but the ten retrieved reviews
+  were about quality and pearl size, and the answer followed them. The statistics are in the
+  prompt; requiring the answer to name the top computed aspect first would close this.
+* **Synthesis beyond the evidence.** 2 of 106 QA points were judged unsupported by their cited
+  reviews: the model merged two reviews ("absorbs fast" + "not greasy") into one stronger claim.
+* **Round-number summaries are flagged as unsupported.** "most brands are above 90%" is
+  true-ish but 90 is not a computed number, so the check flags it and the app shows a warning.
+  Strict on purpose; it costs a few false alarms.
+* **Judge limits seen in the data.** Before the computed verdict and toman prices were passed to
+  the judge, it penalised correct answers for a "wrong rial → toman conversion" and an
+  "invented close_call". The judge is useful for ranking systems, not as ground truth; every
+  claim that can be checked by code is checked by code.
 
 ## Run it
 

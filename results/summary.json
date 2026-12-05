@@ -234,6 +234,27 @@
    "n_test": 100000,
    "lora_weight": 0.7
   },
+  "llm_zero_shot": {
+   "model": "llm_zero_shot (gemma4:12b)",
+   "n_test": 1000,
+   "macro_f1_test": 0.6079,
+   "accuracy_test": 0.845,
+   "per_class_f1": {
+    "recommended": 0.9353,
+    "not_recommended": 0.6513,
+    "no_idea": 0.237
+   },
+   "seconds_per_review": 0.281,
+   "llm_calls": 0,
+   "cached_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "llm_latency_s": 0,
+   "queue_s": 0,
+   "cost_usd": 0.0,
+   "tfidf_logreg_macro_f1_same_reviews": 0.7214,
+   "yalda_lora_macro_f1_same_reviews": 0.7486
+  },
   "majority": {
    "model": "majority",
    "macro_f1_test": 0.2945,
@@ -384,6 +405,26 @@
    "trainable_params": 10095616,
    "total_params": 605875200,
    "inference_ms_per_review": 4.529
+  }
+ },
+ "latency": {
+  "answer_cache": {
+   "first_pass": {
+    "median_latency_s": 8.36,
+    "tokens": 10550
+   },
+   "second_pass": {
+    "median_latency_s": 0.01,
+    "tokens": 0
+   }
+  },
+  "review_vectors": {
+   "first_question_s": 1.021,
+   "cached_vectors_s": 0.018
+  },
+  "product_search": {
+   "bm25_ms": 0.5,
+   "hybrid_ms": 29.4
   }
  }
 }
