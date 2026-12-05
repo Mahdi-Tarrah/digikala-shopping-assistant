@@ -1,0 +1,19 @@
+{
+ "rated_rows": 40,
+ "usefulness": {
+  "spearman": 0.517,
+  "within_one_point": 0.9,
+  "human_mean": {
+   "baseline": 2.7,
+   "full": 4.05
+  }
+ },
+ "faithfulness": {
+  "spearman": 0.551,
+  "within_one_point": 0.725,
+  "human_mean": {
+   "baseline": 2.3,
+   "full": 3.6
+  }
+ }
+}

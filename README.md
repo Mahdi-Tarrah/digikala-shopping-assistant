@@ -49,7 +49,9 @@ whose gold answers are computed from the data.
 | **Recommendation** | majority class 0.295 Macro F1 | **0.739** (Yalda + LoRA), TF-IDF 0.706 |
 
 All numbers come from fixed question sets with gold answers computed from the data;
-generator Gemma 4 12B, judge Qwen 3.6 35B-A3B (another model family), both run locally.
+generator Gemma 4 12B, judge Qwen 3.6 35B-A3B (another model family), both run locally. A human rater
+scored 40 shuffled answers and confirmed the ranking (usefulness 2.70 → 4.05, faithfulness
+2.30 → 3.60 out of 5).
 
 ## The app
 
@@ -267,7 +269,8 @@ at a time.
 **Reading the tables.** The full system wins where the task has a checkable answer: the
 right winner, no winner on a tie, a warning on thin data, the real key finding, real numbers.
 On open answers the judge sees the two as about equally relevant and useful (QA usefulness
-4.19 vs 4.00), which says as much about the judge as about the answers: a fluent baseline
+4.19 vs 4.00), which says as much about the judge as about the answers (a human rater put the full
+system clearly ahead: usefulness 2.70 → 4.05, [Judge check](#how-far-can-the-judge-be-trusted)): a fluent baseline
 answer built from 20 random reviews reads well, and the judge cannot check that its "most
 frequent complaint" is not the most frequent one (it named the true top aspect 81% of the
 time, the full system 100%). Grounded answers cost more input tokens (statistics and evidence
@@ -306,14 +309,26 @@ perfume, a category-level question sent to product comparison), is now settled b
 
 ### How far can the judge be trusted?
 
-No human labels were collected, so the judge was checked two ways.
+The judge was checked against a person, against code and against a second model.
 
-* **Human check, ready to run.** `python -m dka.eval.human sheet` writes
-  [results/human/sheet.csv](results/human/sheet.csv): 40 answers (20 baseline, 20 full,
-  shuffled, system hidden), each with the question, the facts computed from the data and the
-  answer. A person fills usefulness and faithfulness (1–5); `python -m dka.eval.human score`
-  reports the rank correlation and within-one-point agreement with the judge and the human
-  means of baseline vs full. It has not been filled yet, so no human numbers are reported.
+* **Against a human rater.** 40 answers (20 baseline, 20 full; QA, comparison and manager;
+  shuffled, system hidden) were rated by a person on usefulness and faithfulness (1–5), with
+  the statistics computed from the data next to each answer
+  ([results/human/](results/human/)).
+
+  | | Usefulness | Faithfulness |
+  |---|---|---|
+  | Human mean, baseline → full | 2.70 → **4.05** | 2.30 → **3.60** |
+  | Spearman, human vs judge | 0.52 | 0.55 |
+  | Within one point of the judge | 90% | 73% |
+
+  The human confirms the judge's ranking of the systems, and sees a **larger** gap than the
+  judge does: on QA the judge scored baseline and full about equal, the human did not. The
+  judge is more lenient: in 11 of 40 answers it gave faithfulness 5 where the human gave 2–3,
+  mostly for details (a product's material, a smell comparison) that the statistics do not
+  confirm. The rater saw the computed statistics, not the retrieved reviews, so review-level
+  details counted as unverified; that makes the human scores strict, and equally strict for
+  both systems.
 * **Against code.** 7 answers contain a number the code could not find in the data; the judge
   gave them a mean faithfulness of **2.86**, against **4.34** for the 70 answers whose numbers
   all match. It does see wrong numbers, though not all of them, which is why numbers and
