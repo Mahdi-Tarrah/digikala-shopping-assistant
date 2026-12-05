@@ -35,15 +35,15 @@ whose gold answers are computed from the data.
 <tr>
 <td width="25%" align="center"><h3>100%</h3><sub><b>key finding right</b><br>manager analytics, 25 questions<br>(zero-shot baseline: 56%)</sub></td>
 <td width="25%" align="center"><h3>44% → 99%</h3><sub><b>numbers found in the data</b><br>manager reports<br>baseline → full system</sub></td>
-<td width="25%" align="center"><h3>98%</h3><sub><b>citations really supported</b><br>review QA, judged point by point<br>(100% valid ids by code)</sub></td>
+<td width="25%" align="center"><h3>96%</h3><sub><b>citations really supported</b><br>review QA, judged point by point<br>(100% valid ids by code)</sub></td>
 <td width="25%" align="center"><h3>0.739</h3><sub><b>Macro F1</b>, recommendation<br>100k test reviews, Yalda + LoRA<br>(TF-IDF 0.706, majority 0.295)</sub></td>
 </tr>
 </table>
 
 | Capability | Baseline (zero-shot) | Full system |
 |---|---|---|
-| **Discover** | 54% relevant in top 5, 70% meet the constraints | **78%** relevant, **95%** meet price / brand / budget, higher buyer satisfaction (Wilson 0.66 → 0.82) |
-| **Ask about a product** | no citations; top aspect named 81% | **100%** valid citations, **98%** supported by the cited reviews, top aspect named **94%** |
+| **Discover** | 54% relevant in top 5, 70% meet the constraints | **85%** relevant, **100%** meet price / brand / budget, higher buyer satisfaction (Wilson 0.66 → 0.80) |
+| **Ask about a product** | no citations; top aspect named 81% | **100%** valid citations, **96%** supported by the cited reviews, top aspect named **100%**, faithfulness 4.25 → **4.31** / 5 |
 | **Compare** | right winner on clear pairs 20%, warns on thin data 40% | right winner **100%**, never overclaims on ties, warns on thin data **100%**, faithfulness 3.7 → **4.9** / 5 |
 | **Manager analytics** | 56% key finding, 44% of numbers real, 14 s | **100%** key finding, **99%** numbers real, right analysis and category 100%, **6 s** |
 | **Recommendation** | majority class 0.295 Macro F1 | **0.739** (Yalda + LoRA), TF-IDF 0.706 |
@@ -125,10 +125,11 @@ products.
 
 | Step | How | Why |
 |---|---|---|
-| Understand | rules for prices ("زیر ۳۰۰ هزار تومن"), budget words, brands, counts; one short LLM call for the product phrase and the use case | numbers from rules are exact; the LLM handles meaning |
+| Understand | rules for prices ("زیر ۳۰۰ هزار تومن"), budget words, brands, counts; one short LLM call for the product phrase, the use case and **the category**, chosen from the 15 categories whose product vectors are closest to the request | numbers from rules are exact; the LLM handles meaning; store titles do not always use the shopper's words (shavers are listed as "ماشین اصلاح صورت") |
 | Retrieve | Yalda vectors (768-d, INT8) over 147,711 reviewed products, searched with the **product** only; the use case re-ranks inside the result (30%) | "کیف … استفاده‌ی روزمره" searched as one string returned daily-use shampoo; BM25 and a BM25 + vector fusion were measured and lost ([Evaluation](#retrieval-which-search-wins)) |
-| Focus | keep the categories that carry 80% of the relevance in the top 40 | "کیف روزمره" should not return wallets and bag straps |
-| Filter | price range, brand; "cheap" = at or below the median price of the matching products | a cheap bag and a cheap laptop are different numbers |
+| Accessories | drop spare parts and accessories (یدک، تیغ، توری، پارچه، کاور، …) unless the request names them; titles that contain every word of the product get a bonus | "ریش تراش" returned replacement blades, "مانتو" returned mantou fabric |
+| Focus | search inside the chosen category first, then keep the categories that carry 80% of the relevance in the top 40 | "کیف روزمره" should not return wallets and bag straps |
+| Filter | price range, brand; "cheap" = at or below the median price of the matching products **and** of the category | a cheap bag and a cheap laptop are different numbers |
 | Rank | relevance + **Wilson lower bound** of the recommendation share (+ a little popularity) | 9/10 "yes" should not beat 180/200 |
 | Diversify | at most two products of the same kind (first two title words) | "a few useful travel items" should not be five near-identical bags |
 | Explain | reasons computed by code + the best-matching positive review id per product | every suggestion is backed by buyers |
@@ -166,7 +167,7 @@ the report from these numbers only.
 ### One entry point
 
 The router also sends a free message to the right part. Rules settle 75% of the test
-messages with 100% precision and no model call; with the LLM fallback 39 of 40 are routed
+messages with 100% precision and no model call; with the LLM fallback all 40 are routed
 correctly.
 
 ## Evaluation
@@ -198,32 +199,32 @@ at a time.
 
 | Metric | Baseline | Full system |
 |---|---|---|
-| Relevant products in top 5 (judge) | 54% | **78%** |
-| Returned products meeting price / brand / budget | 70% | **95%** |
-| Mean recommendation share of results | 90.88 | **93.22** |
-| Mean Wilson satisfaction of results | 0.66 | **0.82** |
-| Latency p50 | 0.0 s | **1.1 s** |
-| Latency p95 | 0.0 s | **3.1 s** |
-| Tokens in / answer | 0 | **366** |
-| Tokens out / answer | 0 | **55** |
-| Cost per 1,000 answers | $0.00 | **$0.09** |
+| Relevant products in top 5 (judge) | 54% | **85%** |
+| Returned products meeting price / brand / budget | 70% | **100%** |
+| Mean recommendation share of results | 90.88 | **91.45** |
+| Mean Wilson satisfaction of results | 0.66 | **0.80** |
+| Latency p50 | 0.0 s | **1.5 s** |
+| Latency p95 | 0.0 s | **1.9 s** |
+| Tokens in / answer | 0 | **516** |
+| Tokens out / answer | 0 | **77** |
+| Cost per 1,000 answers | $0.00 | **$0.12** |
 
 ### Ask about a product (32 questions, 8 products × 4 question types)
 
 | Metric | Baseline | Full system |
 |---|---|---|
 | Valid citations (code) | – | **100%** |
-| Cited reviews really support the point (judge) | – | **98%** |
-| Numbers found in the data (code) | 100% | **100%** |
-| Top aspect from the data mentioned | 81% | **94%** |
+| Cited reviews really support the point (judge) | – | **96%** |
+| Numbers found in the data (code) | 100% | **95%** |
+| Top aspect from the data mentioned | 81% | **100%** |
 | Judge: relevance (1–5) | 5.00 | **5.00** |
 | Judge: usefulness (1–5) | 4.19 | **4.00** |
-| Judge: faithfulness (1–5) | 4.25 | **4.00** |
-| Latency p50 | 5.7 s | **7.2 s** |
-| Latency p95 | 9.4 s | **9.0 s** |
-| Tokens in / answer | 431 | **1,544** |
-| Tokens out / answer | 296 | **374** |
-| Cost per 1,000 answers | $0.24 | **$0.46** |
+| Judge: faithfulness (1–5) | 4.25 | **4.31** |
+| Latency p50 | 5.7 s | **8.0 s** |
+| Latency p95 | 9.4 s | **10.0 s** |
+| Tokens in / answer | 431 | **1,718** |
+| Tokens out / answer | 296 | **427** |
+| Cost per 1,000 answers | $0.24 | **$0.51** |
 
 ### Compare (20 pairs: clear winner, near tie, one aspect, almost no reviews)
 
@@ -267,7 +268,7 @@ On open answers the judge sees the two as about equally relevant and useful (QA 
 4.19 vs 4.00), which says as much about the judge as about the answers: a fluent baseline
 answer built from 20 random reviews reads well, and the judge cannot check that its "most
 frequent complaint" is not the most frequent one (it named the true top aspect 81% of the
-time, the full system 94%). Grounded answers cost more input tokens (statistics and evidence
+time, the full system 100%). Grounded answers cost more input tokens (statistics and evidence
 are sent along), yet manager answers are **faster and cheaper** because a table of numbers
 replaces 150 raw reviews.
 
@@ -289,11 +290,11 @@ sets, so the winning margin is slightly optimistic.)
 
 ### Router
 
-On 40 messages written in varied styles (10 per task), rules settle **75%** with **100%**
-precision and no model call; with the LLM fallback **39 / 40** are routed correctly. The miss:
-«برندهای عطر مردانه رو از نظر رضایت مقایسه کن» (compare the brands of men's perfume) matched
-both the "compare" and the "manager" rules, and the LLM picked product comparison; it is a
-category-level brand question.
+On 40 messages written in varied styles (10 per task), rules settle **78%** with **100%**
+precision and no model call; with the LLM fallback **40 / 40** are routed correctly. The one
+earlier miss, «برندهای عطر مردانه رو از نظر رضایت مقایسه کن» (compare the brands of men's
+perfume, a category-level question sent to product comparison), is now settled by a rule:
+"compare" + "brands of a category" means manager analytics.
 
 ### How far can the judge be trusted?
 
@@ -392,24 +393,21 @@ Real failures from the runs, what caused them and what was done.
 | Comparison winner declared on a 2-point gap; a 20-point gap called "under 3 points" | the model compared percentages itself | the gap and the close-call flag are computed by code and passed in; the model may not overrule them |
 | Citation support scored 0% for every answer | an evaluation bug: review ids became strings when the judge's inputs were stored as JSON, so the judge saw no review text | ids converted back; a sanity check on implausible metrics caught it before reporting |
 | Hybrid search planned as the default | measured: BM25 noise from generic title words | vectors by default ([Retrieval](#retrieval-which-search-wins)) |
+| "ریش تراش" returned replacement blades, then pencil sharpeners ("تراش"); "مسواک" returned refill heads; "مانتو ارزون" returned mantou *fabric* | accessories sit next to the product in embedding space, and stores title shavers "ماشین اصلاح صورت", not "ریش تراش" | accessory words are dropped unless requested; the parser picks the category from the 15 whose product-vector centroids are closest to the request, and search runs inside it; exact product words get a bonus. Relevant in top 5: 78% → **85%** |
+| "Cheap" mantou above the category's median price | "cheap" meant only "below the median of the matched products" | cheap = below both medians (matched products and category). Constraint pass: 95% → **100%** |
+| A brand request («شامپو … برند گلیس») returned other brands | the category step removed the brand's products | brand matches are taken from the wider candidate set |
+| The earring's top complaint (comfort) was missed because the ten retrieved reviews talked about quality | the model followed the reviews, not the statistics | the top computed aspect is passed explicitly and the summary must start with it. Top aspect named: 94% → **100%** |
+| QA answers repeated themselves and stated one buyer's remark as a product fact (judge faithfulness 3.6) | prompt did not ask for attribution | points must say "one buyer / several buyers", the summary must not repeat the points. Faithfulness → **4.31**, above the baseline |
+| «برندهای عطر مردانه رو … مقایسه کن» routed to product comparison | the message matched both rules | "compare" + "brands of a category" → manager analytics. Router: 39 → **40 / 40** |
 
 **Still open**
 
-* **Accessories instead of the product.** "ریش تراش" (shaver) also returns spare blades and
-  beard combs; "مسواک اورال-بی" returns refill heads; "مانتو ارزون" returns *fabric for* a mantou,
-  which the "cheap" filter favours because fabric is cheaper. Titles of accessories are close to
-  the product in embedding space. A small accessory detector (یدک، تیغ، توری، پارچه، کاور) or a
-  reranker that sees the category tree is the next step; these requests are most of the 22%
-  of top-5 results the judge rejected.
-* **"Cheap" is relative to the matched products.** For mantou, 3 of 5 results were above the
-  category median price although they were below the median of the matched products. The two
-  definitions disagree when the match pool is skewed.
-* **The top complaint can be missed when retrieved reviews disagree with the statistics.** For an
-  earring, the most frequent complaint in all reviews is comfort, but the ten retrieved reviews
-  were about quality and pearl size, and the answer followed them. The statistics are in the
-  prompt; requiring the answer to name the top computed aspect first would close this.
-* **Synthesis beyond the evidence.** 2 of 106 QA points were judged unsupported by their cited
-  reviews: the model merged two reviews ("absorbs fast" + "not greasy") into one stronger claim.
+* **The catalogue does not always have what is asked.** The data has no Gliss anti-dandruff
+  shampoo at all, so «شامپو ضد شوره برند گلیس» returns Gliss shampoos that are not
+  anti-dandruff (honouring the brand, judged not relevant). The system should say "no exact
+  match, closest options" instead of silently relaxing the product.
+* **Synthesis beyond the evidence.** 5 of 130 QA points (4%) were judged unsupported by
+  their cited reviews.
 * **Round-number summaries are flagged as unsupported.** "most brands are above 90%" is
   true-ish but 90 is not a computed number, so the check flags it and the app shows a warning.
   Strict on purpose; it costs a few false alarms.

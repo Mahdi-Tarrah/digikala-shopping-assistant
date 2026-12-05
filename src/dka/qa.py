@@ -57,6 +57,16 @@ def facts(product_id: int) -> dict:
             "reliable": p["reliable"]}
 
 
+def _top_hint(qtype: str, f: dict) -> str:
+    """Name the top computed aspect so the answer cannot drift to whatever the
+    ten retrieved reviews happen to discuss."""
+    key = {"complaints": "top_complained", "praise": "top_praised"}.get(qtype)
+    if key and f.get(key):
+        a = f[key][0]
+        return f"جنبه‌ی اول در آمار: «{a['aspect']}» ({a['reviews']} نظر)\n\n"
+    return ""
+
+
 def _pool(df: pd.DataFrame, qtype: str, aspects: list[str]) -> pd.Series | None:
     """Restrict retrieval to reviews that can answer this type of question."""
     status = df["recommendation_status"].astype(str)
@@ -99,7 +109,8 @@ def answer(product, question: str, mode: str = "full", seed: int = 0) -> dict:
         {"role": "system", "content": prompts.QA_SYSTEM},
         {"role": "user", "content": prompts.QA_USER.format(
             title=f["title"], question=question, n=f["n_reviews"],
-            facts=json.dumps(f, ensure_ascii=False, indent=1), evidence=evidence)}],
+            facts=json.dumps(f, ensure_ascii=False, indent=1), evidence=evidence,
+            top_hint=_top_hint(qtype, f))}],
         task="qa_full")
 
     points, cited, invalid = [], [], []

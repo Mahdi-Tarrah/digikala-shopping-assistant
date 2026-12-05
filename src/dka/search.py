@@ -130,3 +130,38 @@ if __name__ == "__main__":
     t = time.time()
     build_vectors()
     print(f"vectors built in {time.time() - t:.0f}s")
+
+
+# ------------------------------------------------------------ categories
+# Store titles do not always use the shopper's words: shavers are listed as
+# "ماشین اصلاح صورت", not "ریش تراش". Category names close in meaning to
+# the request are offered to the query parser, which picks the right one,
+# and the search then runs inside that category.
+
+@lru_cache(maxsize=1)
+def category_vectors() -> tuple[list[str], np.ndarray]:
+    """One vector per category: the mean of its products' title vectors (a
+    category name alone, e.g. "ترازو", is too short to embed reliably)."""
+    vids, vecs = vectors()
+    cats = catalog()["category1"].reindex(vids).to_numpy()
+    names = sorted({c for c in cats if isinstance(c, str)})
+    cents = np.stack([vecs[cats == n].mean(axis=0) for n in names])
+    cents /= np.linalg.norm(cents, axis=1, keepdims=True).clip(min=1e-12)
+    return names, cents
+
+
+def similar_categories(text: str, n: int = 15) -> list[str]:
+    names, vecs = category_vectors()
+    order = np.argsort(-(vecs @ embed.query_vector(text)))[:n]
+    return [names[i] for i in order]
+
+
+def search_in(query: str, categories: list[str], top: int = 300) -> list[tuple[int, float]]:
+    """Vector search restricted to some categories."""
+    vids, vecs = vectors()
+    cat = catalog()
+    mask = cat["category1"].reindex(vids).isin(categories).to_numpy()
+    if not mask.any():
+        return []
+    sims = np.where(mask, vecs @ embed.query_vector(query), -1.0)
+    return [(int(vids[i]), float(sims[i])) for i in _ranks(sims + 1.0, top)]

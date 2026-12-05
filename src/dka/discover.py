@@ -105,10 +105,14 @@ def understand(query: str, use_llm: bool = True) -> dict:
     """Constraints from the request: rules for numbers, LLM for meaning."""
     rules = parse_rules(query)
     parsed: dict = {}
+    offered: list[str] = []
     if use_llm:
         try:
+            if search.VEC_PATH.exists():
+                offered = search.similar_categories(query)
             parsed = llm.chat_json([{"role": "user", "content": prompts.DISCOVER_PARSE.format(
-                query=query)}], model=llm.ROUTER_MODEL, task="discover_parse", max_tokens=600)
+                query=query, categories="، ".join(offered) or "-")}],
+                model=llm.ROUTER_MODEL, task="discover_parse", max_tokens=600)
         except Exception:
             parsed = {}
     product = (parsed.get("product") or "").strip()
@@ -118,7 +122,8 @@ def understand(query: str, use_llm: bool = True) -> dict:
     c = {"product": product, "use_case": (parsed.get("use_case") or "").strip() or None,
          "k": DEFAULT_K, "budget": parsed.get("budget") if parsed.get("budget") in ("low", "high") else None,
          "satisfaction": bool(parsed.get("satisfaction")), "brand": None,
-         "price_min": None, "price_max": None, "parser": "rules+llm" if parsed else "rules"}
+         "price_min": None, "price_max": None, "parser": "rules+llm" if parsed else "rules",
+         "categories": [x for x in (parsed.get("categories") or []) if x in offered][:2]}
     if parsed.get("brand"):
         b = normalize_fa(str(parsed["brand"]))
         c["brand"] = match_brand(b) if b and b in normalize_fa(query) else None
@@ -131,6 +136,21 @@ def understand(query: str, use_llm: bool = True) -> dict:
 
 
 # ------------------------------------------------------------------ ranking
+
+# Spare parts and accessories sit next to the product in embedding space
+# ("تیغ و توری ریش تراش" next to "ریش تراش"). They are dropped unless the
+# request itself asks for them.
+_ACCESSORY = re.compile(r"(?:^|\s)(?:یدک|تیغ|توری|پارچه|کاور|روکش|محافظ|قاب|شانه|برس سری|سری یدک|"
+                        r"لوازم جانبی|بند|کیسه|فیلتر|شارژر|آداپتور|جعبه|پک یدک|کاست|روغن|لامپ)(?:\s|$)")
+
+
+def _drop_accessories(cands: pd.DataFrame, request: str) -> pd.DataFrame:
+    asked = set(_ACCESSORY.findall(" " + normalize_fa(request).replace("‌", " ") + " "))
+    titles = cands["title"].map(lambda t: " " + normalize_fa(t).replace("‌", " ") + " ")
+    found = titles.map(lambda t: set(_ACCESSORY.findall(t)))
+    keep = found.map(lambda f: not f or f <= asked)
+    return cands[keep] if keep.sum() >= 5 else cands
+
 
 def _focus(cands: pd.DataFrame, top: int = 40, mass: float = 0.8) -> pd.DataFrame:
     """Keep the categories that carry most of the relevance in the top hits.
@@ -169,12 +189,48 @@ def recommend(query: str, *, k: int | None = None, mode: str = "full",
     # it. Searching "کیف استفاده روزمره" as one string lets "روزمره" pull in
     # "daily-use shampoo" and "everyday shoes".
     hits = search.search(c["product"] or search_text, top=400, mode=SEARCH_MODE)
+    if c.get("categories") and SEARCH_MODE != "bm25":
+        # the parser named the category: search inside it first
+        inside = search.search_in(c["product"] or search_text, c["categories"], top=300)
+        if len(inside) >= DEFAULT_K:
+            seen = {pid for pid, _ in inside}
+            hits = inside + [(pid, s * 0.5) for pid, s in hits if pid not in seen]
     if not hits:
         return {"mode": mode, "query": query, "constraints": c, "products": [],
                 "note": "محصولی مطابق این درخواست پیدا نشد.",
                 "latency_s": round(time.perf_counter() - start, 2), "usage": llm.usage()}
+    want = set(tokens(c["product"] or ""))
+    if want and SEARCH_MODE != "bm25":
+        # Vectors can miss the literal product ("ریش‌تراش" lands near pencil
+        # sharpeners). If few titles contain the product words, add the BM25
+        # matches as extra candidates, just below the vector matches.
+        exact = sum(want <= set(tokens(cat.at[pid, "title"])) for pid, _ in hits)
+        if exact < 3 * DEFAULT_K:
+            seen, floor = {pid for pid, _ in hits}, hits[-1][1]
+            extra = [(pid, sc) for pid, sc in search.search(c["product"], top=200, mode="bm25")
+                     if pid not in seen]
+            if extra:
+                top_bm = extra[0][1]
+                hits = hits + [(pid, floor * sc / top_bm) for pid, sc in extra]
     cands = cat.loc[[pid for pid, _ in hits]].copy()
     cands["relevance"] = np.array([s for _, s in hits]) / hits[0][1]
+    cands = _drop_accessories(cands, f"{query} {c['product']}")
+    all_cands = cands  # before narrowing: the brand may sit in a neighbouring category
+    # Titles that contain every word of the product phrase get a bonus: a
+    # "ریش تراش" request should not drift to pencil sharpeners ("تراش").
+    if want:
+        has_all = cands["title"].map(lambda t: want <= set(tokens(t))).astype(float)
+        if has_all.sum() >= DEFAULT_K:  # enough exact matches: keep only those
+            cands = cands[has_all > 0]
+        else:
+            # few exact matches: their categories tell which kind of product is
+            # meant (shavers live in personal care, not with pencil sharpeners)
+            cats = set(cands.loc[has_all > 0, "category1"])
+            same = cands[cands["category1"].isin(cats)]
+            if cats and len(same) >= DEFAULT_K:
+                cands = same
+            cands["relevance"] = (cands["relevance"] + 0.5 * has_all.reindex(cands.index)) / 1.5
+        cands = cands.sort_values("relevance", ascending=False)
     cands = _focus(cands)
     if c["use_case"]:
         extra = dict(search.search(search_text, top=800, mode=SEARCH_MODE))
@@ -188,13 +244,18 @@ def recommend(query: str, *, k: int | None = None, mode: str = "full",
     filt = cands
     if c["brand"]:
         filt = filt[filt["brand"] == c["brand"]]
+        if filt.empty:  # the brand exists but not in the narrowed set
+            filt = all_cands[all_cands["brand"] == c["brand"]]
     if c["price_max"]:
         filt = filt[filt["price"] <= c["price_max"]]
     if c["price_min"]:
         filt = filt[filt["price"] >= c["price_min"]]
     if c["budget"] == "low" and not c["price_max"]:
-        filt = filt[filt["price"] <= pool_median]
-        notes.append(f"«ارزان» یعنی حداکثر میانه‌ی قیمت محصولات مشابه ({pool_median / 10:,.0f} تومان).")
+        # cheaper than half of the matching products AND than half of the category
+        cheap = filt[(filt["price"] <= pool_median) & (filt["price_pct_in_category"] <= 50)]
+        filt = cheap if len(cheap) >= c["k"] else filt[filt["price_pct_in_category"] <= 50]
+        notes.append(f"«ارزان» یعنی حداکثر میانه‌ی قیمت محصولات مشابه ({pool_median / 10:,.0f} تومان) "
+                     "و ارزان‌تر از نیمی از محصولات همان دسته.")
     elif c["budget"] == "high" and not c["price_min"]:
         filt = filt[filt["price"] >= pool_median]
     if filt.empty:
@@ -207,7 +268,8 @@ def recommend(query: str, *, k: int | None = None, mode: str = "full",
     filt = filt.assign(score=(1 - w_sat - 0.05) * filt["relevance"] + w_sat * filt["satisfaction"]
                        + 0.05 * pop)
     filt = filt.sort_values("score", ascending=False)
-    filt = filt[~filt["title"].map(normalize_fa).duplicated()]
+    # colour / size variants share their first words: keep the best-ranked one
+    filt = filt[~filt["title"].map(lambda t: " ".join(normalize_fa(t).split()[:6])).duplicated()]
     top = _diverse(filt, c["k"])
 
     cards = []

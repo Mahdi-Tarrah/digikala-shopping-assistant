@@ -27,6 +27,8 @@ _RULES = [
 def route(message: str, use_llm: bool = True) -> dict:
     q = normalize_fa(message).replace("‌", " ")
     hits = [task for task, rx in _RULES if rx.search(q)]
+    if "compare" in hits and "manager" in hits and re.search(r"برندها|برندای|برند های|دسته", q):
+        return {"task": "manager", "router": "rules", "products": []}  # brands of a category
     if len(hits) == 1:
         return {"task": hits[0], "router": "rules", "products": []}
     if use_llm:
