@@ -131,8 +131,8 @@ def build_compare() -> list[dict]:
         ids = sorted(pool.index)
         rng.shuffle(ids)
         clear = close = None
-        for a in ids[:80]:
-            for b in ids[:80]:
+        for a in ids[:200]:
+            for b in ids[:200]:
                 gap = abs(pool.at[a, "rec_pct"] - pool.at[b, "rec_pct"])
                 if clear is None and gap >= 20:
                     clear = (a, b)

@@ -1,0 +1,70 @@
+"""Held-out evaluation sets, built after all design choices were frozen.
+
+The main sets were used while building the system (choosing vector search,
+fixing discovery and QA), so their scores are slightly optimistic. These
+sets use other product types, other categories, other products and another
+seed, and were run once, with no change to the system afterwards.
+
+Run: python -m dka.eval.heldout          -> eval_sets/heldout/*.json
+     EVAL_SPLIT=heldout python -m dka.eval.run discover qa compare manager --defer-judge
+"""
+
+from __future__ import annotations
+
+import json
+
+from . import sets as S
+
+PRODUCTS = [
+    ("کرم مرطوب کننده", "مراقبت پوست", "نیوآ"),
+    ("کوله پشتی", "اکسسوری زنانه و مردانه", None),
+    ("رمان", "کتاب شعر و ادبیات", None),
+    ("مداد رنگی", "ابزار نقاشی و رنگ آمیزی", "فابر کاستل"),
+    ("لاک ناخن", "بهداشت و زیبایی ناخن", None),
+    ("کفش ورزشی زنانه", "کفش زنانه", None),
+    ("عطر زنانه", "عطر و ادکلن زنانه", None),
+    ("ماشین کنترلی", "اسباب بازی", None),
+    ("دفتر مشق", "دفتر و کاغذ و مقوا", None),
+    ("پیراهن مردانه", "لباس مردانه", None),
+    ("رژ لب", "آرایش لب", None),
+    ("کیسه خواب", "لوازم کمپینگ", None),
+]
+FREE = [
+    {"id": "H-free-1", "query": "یه هدیه برای همکارم که اهل کتاب خوندنه، زیر ۲۰۰ هزار تومن", "gold": {"price_max_toman": 200_000}},
+    {"id": "H-free-2", "query": "شامپو بچه که چشم رو نسوزونه", "gold": {}},
+    {"id": "H-free-3", "query": "ساعت مچی زنانه ارزون و شیک", "gold": {"budget": "low"}},
+    {"id": "H-free-4", "query": "چیزی برای مرتب کردن میز کارم می‌خوام", "gold": {}},
+    {"id": "H-free-5", "query": "زیرانداز برای پیک نیک که خریدارها راضی بودن", "gold": {"satisfaction": True}},
+    {"id": "H-free-6", "query": "عروسک برای نوزاد که ایمن باشه", "gold": {}},
+]
+QA_CATEGORIES = ["کفش زنانه", "عطر جیبی", "لوازم اصلاح مو", "بهداشت و مراقبت بدن",
+                 "لباس مردانه", "آرایش مو", "دفتر و کاغذ و مقوا", "اکسسوری مردانه"]
+COMPARE_CATEGORIES = ["کفش مردانه", "عطر و ادکلن مردانه", "اکسسوری زنانه", "آرایش مو", "لوازم کمپینگ"]
+ASPECT_Q = {"کفش مردانه": "کدوم راحت‌تره و سایزش درست‌تره؟",
+            "عطر و ادکلن مردانه": "ماندگاری بوی کدوم بیشتره؟",
+            "اکسسوری زنانه": "کیفیت و دوام کدوم بهتره؟",
+            "آرایش مو": "کدوم برای موی خشک بهتره؟",
+            "لوازم کمپینگ": "کدوم سبک‌تر و راحت‌تر حمل می‌شه؟"}
+
+
+def main() -> None:
+    S.SEED = 2027
+    S.PRODUCTS, S.QA_CATEGORIES = PRODUCTS, QA_CATEGORIES
+    S.COMPARE_CATEGORIES, S.ASPECT_Q = COMPARE_CATEGORIES, ASPECT_Q
+    out = S.OUT / "heldout"
+    out.mkdir(parents=True, exist_ok=True)
+    used = {q["product_id"] for q in json.loads((S.OUT / "qa.json").read_text(encoding="utf-8"))}
+    built = {
+        "discover": [dict(q, id="H" + q["id"][1:]) for q in S.build_discover()
+                     if not q["id"].startswith(("D-brief", "D-free"))] + FREE,
+        "qa": [dict(q, id="H" + q["id"][1:]) for q in S.build_qa() if q["product_id"] not in used],
+        "compare": [dict(q, id="H" + q["id"][1:]) for q in S.build_compare()],
+        "manager": [dict(q, id="H" + q["id"][1:]) for q in S.build_manager()],
+    }
+    for name, rows in built.items():
+        (out / f"{name}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(name, len(rows))
+
+
+if __name__ == "__main__":
+    main()

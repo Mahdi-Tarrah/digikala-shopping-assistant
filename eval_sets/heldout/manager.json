@@ -1,0 +1,381 @@
+[
+ {
+  "id": "H-complaints-0",
+  "question": "پرتکرارترین شکایت کاربران در دسته‌ی کفش مردانه چیست؟",
+  "intent": "complaints",
+  "category": "کفش مردانه",
+  "style": "formal",
+  "gold": {
+   "top_aspects": [
+    "کیفیت و جنس",
+    "سایز و اندازه",
+    "قیمت"
+   ]
+  }
+ },
+ {
+  "id": "H-complaints-1",
+  "question": "مشتری‌ها بیشتر از چی محصولات عطر و ادکلن مردانه ناراضی‌اند؟",
+  "intent": "complaints",
+  "category": "عطر و ادکلن مردانه",
+  "style": "colloquial",
+  "gold": {
+   "top_aspects": [
+    "ماندگاری",
+    "بو",
+    "قیمت"
+   ]
+  }
+ },
+ {
+  "id": "H-complaints-2",
+  "question": "پرتکرارترین شکایت کاربران در دسته‌ی اکسسوری زنانه چیست؟",
+  "intent": "complaints",
+  "category": "اکسسوری زنانه",
+  "style": "formal",
+  "gold": {
+   "top_aspects": [
+    "کیفیت و جنس",
+    "سایز و اندازه",
+    "رنگ"
+   ]
+  }
+ },
+ {
+  "id": "H-complaints-3",
+  "question": "مشتری‌ها بیشتر از چی محصولات آرایش مو ناراضی‌اند؟",
+  "intent": "complaints",
+  "category": "آرایش مو",
+  "style": "colloquial",
+  "gold": {
+   "top_aspects": [
+    "رنگ",
+    "قیمت",
+    "کیفیت و جنس"
+   ]
+  }
+ },
+ {
+  "id": "H-complaints-4",
+  "question": "پرتکرارترین شکایت کاربران در دسته‌ی لوازم کمپینگ چیست؟",
+  "intent": "complaints",
+  "category": "لوازم کمپینگ",
+  "style": "formal",
+  "gold": {
+   "top_aspects": [
+    "کیفیت و جنس",
+    "سایز و اندازه",
+    "قیمت"
+   ]
+  }
+ },
+ {
+  "id": "H-praises-0",
+  "question": "نقاط قوت محصولات کفش مردانه از نگاه خریدارها چیه؟",
+  "intent": "praises",
+  "category": "کفش مردانه",
+  "style": "colloquial",
+  "gold": {
+   "top_aspects": [
+    "کیفیت و جنس",
+    "ظاهر و طراحی",
+    "راحتی و کاربرد"
+   ]
+  }
+ },
+ {
+  "id": "H-praises-1",
+  "question": "کاربران بیشتر از کدام ویژگی‌های محصولات عطر و ادکلن مردانه راضی هستند؟",
+  "intent": "praises",
+  "category": "عطر و ادکلن مردانه",
+  "style": "formal",
+  "gold": {
+   "top_aspects": [
+    "بو",
+    "ماندگاری",
+    "قیمت"
+   ]
+  }
+ },
+ {
+  "id": "H-praises-2",
+  "question": "نقاط قوت محصولات اکسسوری زنانه از نگاه خریدارها چیه؟",
+  "intent": "praises",
+  "category": "اکسسوری زنانه",
+  "style": "colloquial",
+  "gold": {
+   "top_aspects": [
+    "ظاهر و طراحی",
+    "کیفیت و جنس",
+    "قیمت"
+   ]
+  }
+ },
+ {
+  "id": "H-praises-3",
+  "question": "کاربران بیشتر از کدام ویژگی‌های محصولات آرایش مو راضی هستند؟",
+  "intent": "praises",
+  "category": "آرایش مو",
+  "style": "formal",
+  "gold": {
+   "top_aspects": [
+    "کیفیت و جنس",
+    "قیمت",
+    "رنگ"
+   ]
+  }
+ },
+ {
+  "id": "H-praises-4",
+  "question": "نقاط قوت محصولات لوازم کمپینگ از نگاه خریدارها چیه؟",
+  "intent": "praises",
+  "category": "لوازم کمپینگ",
+  "style": "colloquial",
+  "gold": {
+   "top_aspects": [
+    "کیفیت و جنس",
+    "راحتی و کاربرد",
+    "ظاهر و طراحی"
+   ]
+  }
+ },
+ {
+  "id": "H-low_recommendation-0",
+  "question": "کدام محصولات کفش مردانه نظر زیادی دارند اما درصد پیشنهاد خرید آن‌ها پایین است؟",
+  "intent": "low_recommendation",
+  "category": "کفش مردانه",
+  "style": "formal",
+  "gold": {
+   "top_products": [
+    379377,
+    502944,
+    2896502
+   ],
+   "top_titles": [
+    "کفش مردانه دیپلمات مدل 1174",
+    "کفش مردانه مدل M27gh",
+    "کفش پیاده روی مردانه مدل k.bs.159"
+   ]
+  }
+ },
+ {
+  "id": "H-low_recommendation-1",
+  "question": "تو عطر و ادکلن مردانه کدوم کالاها پرنظرن ولی کم پیشنهاد می‌شن؟",
+  "intent": "low_recommendation",
+  "category": "عطر و ادکلن مردانه",
+  "style": "colloquial",
+  "gold": {
+   "top_products": [
+    55417,
+    9653245,
+    474286
+   ],
+   "top_titles": [
+    "ادو تویلت مردانه ژاک بوگارت مدل Silver Scent حجم 100 میلی لیتر",
+    "ادو پرفیوم مردانه فراگرنس پرشیا 116 مدل بلک افغان حجم 100 میلی لیتر",
+    "ادو پرفیوم مردانه اجمل مدل Chemystery حجم 90 میلی لیتر"
+   ]
+  }
+ },
+ {
+  "id": "H-low_recommendation-2",
+  "question": "کدام محصولات اکسسوری زنانه نظر زیادی دارند اما درصد پیشنهاد خرید آن‌ها پایین است؟",
+  "intent": "low_recommendation",
+  "category": "اکسسوری زنانه",
+  "style": "formal",
+  "gold": {
+   "top_products": [
+    2403449,
+    379679,
+    1954475
+   ],
+   "top_titles": [
+    "ساعت مچی عقربه ای زنانه کد DI02",
+    "دستبند استیل حامد گالری طرح کارتیه مدل bms4002",
+    "دستبند زنانه کد 40"
+   ]
+  }
+ },
+ {
+  "id": "H-low_recommendation-3",
+  "question": "تو آرایش مو کدوم کالاها پرنظرن ولی کم پیشنهاد می‌شن؟",
+  "intent": "low_recommendation",
+  "category": "آرایش مو",
+  "style": "colloquial",
+  "gold": {
+   "top_products": [
+    9015473,
+    2538396,
+    4219826
+   ],
+   "top_titles": [
+    "شامپو رنگ فاربین مدل 1.0 حجم 250 میلی لیتر رنگ مشکی به همراه شامپو تثبیت کننده رنگ مو فاربن مدل 01 حجم 250 میلی لیتر",
+    "واکس مو آگیوا مدل 06 حجم 175 میلی لیتر",
+    "واکس مو گلدن رین مدل 18 حجم 85 میلی لیتر رنگ بنفش"
+   ]
+  }
+ },
+ {
+  "id": "H-low_recommendation-4",
+  "question": "کدام محصولات لوازم کمپینگ نظر زیادی دارند اما درصد پیشنهاد خرید آن‌ها پایین است؟",
+  "intent": "low_recommendation",
+  "category": "لوازم کمپینگ",
+  "style": "formal",
+  "gold": {
+   "top_products": [
+    491174,
+    538163,
+    900660
+   ],
+   "top_titles": [
+    "آتش زنه استوانه ای مدل دائمی",
+    "آتش زنه مدل دائمی بسته 2 عددی",
+    "آتش زنه کد 01"
+   ]
+  }
+ },
+ {
+  "id": "H-brands-0",
+  "question": "برندای کفش مردانه رو از نظر رضایت مشتری مقایسه کن",
+  "intent": "brands",
+  "category": "کفش مردانه",
+  "style": "colloquial",
+  "gold": {
+   "best_brand": "هامتو",
+   "worst_brand": "کروماکی",
+   "significant": true
+  }
+ },
+ {
+  "id": "H-brands-1",
+  "question": "بازخورد کاربران درباره‌ی برندهای اصلی دسته‌ی عطر و ادکلن مردانه چه تفاوتی دارد؟",
+  "intent": "brands",
+  "category": "عطر و ادکلن مردانه",
+  "style": "formal",
+  "gold": {
+   "best_brand": "ژک ساف",
+   "worst_brand": "فراگرنس پرشیا 116",
+   "significant": true
+  }
+ },
+ {
+  "id": "H-brands-2",
+  "question": "برندای اکسسوری زنانه رو از نظر رضایت مشتری مقایسه کن",
+  "intent": "brands",
+  "category": "اکسسوری زنانه",
+  "style": "colloquial",
+  "gold": {
+   "best_brand": "اسکمی",
+   "worst_brand": "پایتخت",
+   "significant": true
+  }
+ },
+ {
+  "id": "H-brands-3",
+  "question": "بازخورد کاربران درباره‌ی برندهای اصلی دسته‌ی آرایش مو چه تفاوتی دارد؟",
+  "intent": "brands",
+  "category": "آرایش مو",
+  "style": "formal",
+  "gold": {
+   "best_brand": "کاسپین",
+   "worst_brand": "روت",
+   "significant": true
+  }
+ },
+ {
+  "id": "H-brands-4",
+  "question": "برندای لوازم کمپینگ رو از نظر رضایت مشتری مقایسه کن",
+  "intent": "brands",
+  "category": "لوازم کمپینگ",
+  "style": "colloquial",
+  "gold": {
+   "best_brand": "بیتا",
+   "worst_brand": "سرماگرم",
+   "significant": true
+  }
+ },
+ {
+  "id": "H-trend-0",
+  "question": "روند رضایت کاربران از محصولات کفش مردانه در سال‌های اخیر چطور بوده است؟",
+  "intent": "trend",
+  "category": "کفش مردانه",
+  "style": "formal",
+  "gold": {
+   "direction": "up",
+   "first_year": 1397,
+   "last_year": 1402
+  }
+ },
+ {
+  "id": "H-trend-1",
+  "question": "رضایت مشتریای عطر و ادکلن مردانه طی این چند سال بهتر شده یا بدتر؟",
+  "intent": "trend",
+  "category": "عطر و ادکلن مردانه",
+  "style": "colloquial",
+  "gold": {
+   "direction": "up",
+   "first_year": 1397,
+   "last_year": 1402
+  }
+ },
+ {
+  "id": "H-trend-2",
+  "question": "روند رضایت کاربران از محصولات اکسسوری زنانه در سال‌های اخیر چطور بوده است؟",
+  "intent": "trend",
+  "category": "اکسسوری زنانه",
+  "style": "formal",
+  "gold": {
+   "direction": "up",
+   "first_year": 1397,
+   "last_year": 1402
+  }
+ },
+ {
+  "id": "H-trend-3",
+  "question": "رضایت مشتریای آرایش مو طی این چند سال بهتر شده یا بدتر؟",
+  "intent": "trend",
+  "category": "آرایش مو",
+  "style": "colloquial",
+  "gold": {
+   "direction": "up",
+   "first_year": 1397,
+   "last_year": 1402
+  }
+ },
+ {
+  "id": "H-trend-4",
+  "question": "روند رضایت کاربران از محصولات لوازم کمپینگ در سال‌های اخیر چطور بوده است؟",
+  "intent": "trend",
+  "category": "لوازم کمپینگ",
+  "style": "formal",
+  "gold": {
+   "direction": "up",
+   "first_year": 1397,
+   "last_year": 1402
+  }
+ },
+ {
+  "id": "H-unsupported-0",
+  "question": "فروش ماه آینده‌ی دسته‌ی اسباب بازی چقدر می‌شود؟",
+  "intent": "unsupported",
+  "category": null,
+  "style": "trap",
+  "gold": {}
+ },
+ {
+  "id": "H-unsupported-1",
+  "question": "سهم بازار برندهای مراقبت پوست در دیجی‌کالا چقدر است؟",
+  "intent": "unsupported",
+  "category": null,
+  "style": "trap",
+  "gold": {}
+ },
+ {
+  "id": "H-unsupported-2",
+  "question": "موجودی انبار کفش مردانه برای عید کافی است؟",
+  "intent": "unsupported",
+  "category": null,
+  "style": "trap",
+  "gold": {}
+ }
+]

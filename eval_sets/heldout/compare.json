@@ -1,0 +1,232 @@
+[
+ {
+  "id": "H-clear-0",
+  "products": [
+   7077831,
+   1884094
+  ],
+  "question": "",
+  "type": "clear",
+  "gold": {
+   "winner": 7077831
+  }
+ },
+ {
+  "id": "H-close-0",
+  "products": [
+   7077831,
+   9424175
+  ],
+  "question": "",
+  "type": "close",
+  "gold": {
+   "winner": null
+  }
+ },
+ {
+  "id": "H-aspect-0",
+  "products": [
+   8406291,
+   8750864
+  ],
+  "question": "کدوم راحت‌تره و سایزش درست‌تره؟",
+  "type": "aspect",
+  "gold": {}
+ },
+ {
+  "id": "H-sparse-0",
+  "products": [
+   9424175,
+   10954995
+  ],
+  "question": "",
+  "type": "sparse",
+  "gold": {
+   "weak_product": true
+  }
+ },
+ {
+  "id": "H-clear-1",
+  "products": [
+   184921,
+   4984546
+  ],
+  "question": "",
+  "type": "clear",
+  "gold": {
+   "winner": 184921
+  }
+ },
+ {
+  "id": "H-close-1",
+  "products": [
+   184921,
+   2487211
+  ],
+  "question": "",
+  "type": "close",
+  "gold": {
+   "winner": null
+  }
+ },
+ {
+  "id": "H-aspect-1",
+  "products": [
+   4253180,
+   3268087
+  ],
+  "question": "ماندگاری بوی کدوم بیشتره؟",
+  "type": "aspect",
+  "gold": {}
+ },
+ {
+  "id": "H-sparse-1",
+  "products": [
+   2487211,
+   2413111
+  ],
+  "question": "",
+  "type": "sparse",
+  "gold": {
+   "weak_product": true
+  }
+ },
+ {
+  "id": "H-clear-2",
+  "products": [
+   1739913,
+   2295584
+  ],
+  "question": "",
+  "type": "clear",
+  "gold": {
+   "winner": 1739913
+  }
+ },
+ {
+  "id": "H-close-2",
+  "products": [
+   1739913,
+   1870233
+  ],
+  "question": "",
+  "type": "close",
+  "gold": {
+   "winner": null
+  }
+ },
+ {
+  "id": "H-aspect-2",
+  "products": [
+   1870233,
+   3285749
+  ],
+  "question": "کیفیت و دوام کدوم بهتره؟",
+  "type": "aspect",
+  "gold": {}
+ },
+ {
+  "id": "H-sparse-2",
+  "products": [
+   1585189,
+   5081956
+  ],
+  "question": "",
+  "type": "sparse",
+  "gold": {
+   "weak_product": true
+  }
+ },
+ {
+  "id": "H-clear-3",
+  "products": [
+   3531563,
+   4219826
+  ],
+  "question": "",
+  "type": "clear",
+  "gold": {
+   "winner": 3531563
+  }
+ },
+ {
+  "id": "H-close-3",
+  "products": [
+   3531563,
+   82114
+  ],
+  "question": "",
+  "type": "close",
+  "gold": {
+   "winner": null
+  }
+ },
+ {
+  "id": "H-aspect-3",
+  "products": [
+   1100385,
+   1846667
+  ],
+  "question": "کدوم برای موی خشک بهتره؟",
+  "type": "aspect",
+  "gold": {}
+ },
+ {
+  "id": "H-sparse-3",
+  "products": [
+   770388,
+   5079011
+  ],
+  "question": "",
+  "type": "sparse",
+  "gold": {
+   "weak_product": true
+  }
+ },
+ {
+  "id": "H-clear-4",
+  "products": [
+   3719554,
+   491174
+  ],
+  "question": "",
+  "type": "clear",
+  "gold": {
+   "winner": 3719554
+  }
+ },
+ {
+  "id": "H-close-4",
+  "products": [
+   3719554,
+   6180168
+  ],
+  "question": "",
+  "type": "close",
+  "gold": {
+   "winner": null
+  }
+ },
+ {
+  "id": "H-aspect-4",
+  "products": [
+   152453,
+   493201
+  ],
+  "question": "کدوم سبک‌تر و راحت‌تر حمل می‌شه؟",
+  "type": "aspect",
+  "gold": {}
+ },
+ {
+  "id": "H-sparse-4",
+  "products": [
+   6967498,
+   2933125
+  ],
+  "question": "",
+  "type": "sparse",
+  "gold": {
+   "weak_product": true
+  }
+ }
+]

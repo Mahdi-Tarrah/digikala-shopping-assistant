@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -31,8 +32,10 @@ from ..config import RESULTS_DIR, ROOT
 from ..text import normalize_fa
 from . import judge
 
-SETS = ROOT / "eval_sets"
-OUT = RESULTS_DIR / "eval"
+# EVAL_SPLIT=heldout runs the held-out sets (built after the design was frozen)
+_SPLIT = os.environ.get("EVAL_SPLIT", "")
+SETS = ROOT / "eval_sets" / _SPLIT if _SPLIT else ROOT / "eval_sets"
+OUT = RESULTS_DIR / (f"eval_{_SPLIT}" if _SPLIT else "eval")
 DEFER = False
 _write = threading.Lock()
 

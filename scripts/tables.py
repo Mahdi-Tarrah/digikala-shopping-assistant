@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
-S = json.loads((Path(__file__).resolve().parents[1] / "results" / "summary.json").read_text(encoding="utf-8"))
+NAME = sys.argv[1] if len(sys.argv) > 1 else "summary.json"  # or summary_heldout.json
+S = json.loads((Path(__file__).resolve().parents[1] / "results" / NAME).read_text(encoding="utf-8"))
 
 
 def f(x, kind="num"):
@@ -60,6 +62,8 @@ print(table("manager", [("Right analysis chosen", "intent_ok", "pct"), ("Right c
                         ("Key finding from the data stated", "key_fact_ok", "pct"),
                         ("Numbers found in the data (code)", "number_precision", "pct")] + COMMON))
 for part, k in (("search", "precision_at_5"), ("retrieval", "precision_at_8")):
+    if part not in S:
+        continue
     print(f"\n### {part}\n")
     print("| " + " | ".join(S[part]) + " |")
     print("|" + "---|" * len(S[part]))

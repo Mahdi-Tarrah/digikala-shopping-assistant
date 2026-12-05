@@ -47,6 +47,7 @@ whose gold answers are computed from the data.
 | **Compare** | right winner on clear pairs 20%, warns on thin data 40% | right winner **100%**, never overclaims on ties, warns on thin data **100%**, faithfulness 3.85 → **4.90** / 5 |
 | **Manager analytics** | 56% key finding, 64% of numbers real, 14 s | **100%** key finding, **99%** numbers real, right analysis and category 100%, **6 s** |
 | **Recommendation** | majority class 0.295 Macro F1 | **0.739** (Yalda + LoRA), TF-IDF 0.706 |
+| **Held-out questions** (run once, after the design was frozen) | | same picture; discovery 76% relevant, 88% constraints ([details](#held-out-check-questions-no-design-choice-was-made-on)) |
 
 All numbers come from fixed question sets with gold answers computed from the data;
 generator Gemma 4 12B, judge Qwen 3.6 35B-A3B (another model family), both run locally. A human rater
@@ -282,6 +283,41 @@ Judge scores move between runs of the same system (QA faithfulness was 4.31 in o
 are noise. The code-checked metrics (citations, numbers, winners, key findings) are stable.
 The discovery p95 comes from two slow requests (11 s and 27 s; the run starts by loading the
 model); the other 28 took at most 4.1 s.
+
+### Held-out check: questions no design choice was made on
+
+The sets above were also used while building the system (vector search won on them, the
+discovery and QA fixes were checked on them), so their scores are somewhat optimistic. After
+everything was frozen, a second set was built with other product types, categories, products
+and seed ([eval_sets/heldout/](eval_sets/heldout)) and run **once**, with no change afterwards
+(`EVAL_SPLIT=heldout`, results in [results/eval_heldout/](results/eval_heldout)).
+
+| Metric | Main sets, full | **Held-out, full** | Held-out, baseline |
+|---|---|---|---|
+| Discover: relevant in top 5 | 85% | **76%** | 54% |
+| Discover: products meeting price / brand / budget | 100% | **88%** | 58% |
+| QA: valid citations / supported by the cited reviews | 100% / 96% | **100% / 98%** | – |
+| QA: top aspect named · numbers in the data | 100% · 100% | **100% · 100%** | 81% · 58% |
+| QA: judged faithfulness (1–5) | 4.12 | **4.19** | 3.75 |
+| Compare: right winner · no overclaim on ties · warns on thin data | 100% · 100% · 100% | **100% · 100% · 100%** | 40% · 60% · 20% |
+| Compare: judged faithfulness (1–5) | 4.90 | **4.60** | 3.60 |
+| Manager: right analysis and category · key finding | 100% · 100% | **100% · 96%** | – · 56% |
+| Manager: judged faithfulness (1–5) | 4.16 | **3.96** | 1.60 |
+
+Everything that is enforced by code (citations, numbers, verdicts, routing, refusals) holds on
+new questions. **Discovery is where the main scores were optimistic**: 9 points lower on
+relevance and 12 on constraints. The held-out failures, left unfixed so this check stays clean:
+
+* «مداد رنگی» (coloured pencils) also returned *pencil leads* (نوک مداد): "نوک" is not in the
+  accessory list.
+* «زیرانداز برای پیک نیک» (picnic mat) returned *hospital underpads* (زیرانداز بیمار): the
+  word matches and the category choice missed the outdoor sense.
+* «کفش ورزشی زنانه ارزون» and «ماشین کنترلی زیر ۱۰۰ هزار تومن» returned only one and two
+  products: the "cheap" rule (below both medians) is strict when few products match.
+* «کیسه خواب ارزون»: no sleeping bag passed both price medians, so the system relaxed the
+  budget and said so; the check counts it as a miss.
+* One manager answer (low-recommendation products in men's perfume) did not name the products
+  the data ranks lowest.
 
 ### Retrieval: which search wins
 
