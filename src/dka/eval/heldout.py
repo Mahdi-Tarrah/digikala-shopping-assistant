@@ -66,5 +66,47 @@ def main() -> None:
         print(name, len(rows))
 
 
+
+
+
+# ------------------------------------------------- second fresh set (discover)
+# Built after the held-out failures above were fixed, so the fixes are
+# measured on requests they were not tuned on.
+PRODUCTS2 = [
+    ("بالش طبی", "کالای خواب و استراحت طبی", None),
+    ("جامدادی", "کیف، کوله و جامدادی", None),
+    ("کتاب آشپزی", "کتاب هنر و سرگرمی", None),
+    ("ماژیک وایت برد", "لوازم اداری", None),
+    ("کرم دست", "بهداشت و مراقبت بدن", None),
+    ("صندل زنانه", "کفش زنانه", None),
+    ("شلوار جین مردانه", "لباس مردانه", None),
+    ("لگو", "اسباب بازی", None),
+    ("ریمل", "آرایش چشم", None),
+    ("فلاسک", "لوازم کمپینگ", None),
+    ("خمیر دندان", "بهداشت دهان و دندان", "سنسوداین"),
+    ("ادو پرفیوم زنانه", "عطر و ادکلن زنانه", None),
+]
+FREE2 = [
+    {"id": "G-free-1", "query": "یه چیزی برای گرم نگه داشتن چای تو کوه", "gold": {}},
+    {"id": "G-free-2", "query": "دفتر نقاشی برای بچه که کاغذش ضخیم باشه", "gold": {}},
+    {"id": "G-free-3", "query": "ژل موی مردانه با ماندگاری بالا زیر ۱۵۰ هزار تومن", "gold": {"price_max_toman": 150_000}},
+    {"id": "G-free-4", "query": "کادو برای مادر که اهل آشپزیه", "gold": {}},
+    {"id": "G-free-5", "query": "پازل سخت برای بزرگسال که خریدارها پسندیدن", "gold": {"satisfaction": True}},
+    {"id": "G-free-6", "query": "کوله پشتی مدرسه ارزون و محکم", "gold": {"budget": "low"}},
+]
+
+
+def build_second() -> None:
+    S.SEED = 3030
+    S.PRODUCTS = PRODUCTS2
+    out = S.OUT / "heldout2"
+    out.mkdir(parents=True, exist_ok=True)
+    rows = [dict(q, id="G" + q["id"][1:]) for q in S.build_discover()
+            if not q["id"].startswith(("D-brief", "D-free"))] + FREE2
+    (out / "discover.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("heldout2 discover", len(rows))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    build_second() if sys.argv[1:] == ["second"] else main()

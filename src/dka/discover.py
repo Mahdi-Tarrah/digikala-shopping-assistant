@@ -109,7 +109,11 @@ def understand(query: str, use_llm: bool = True) -> dict:
     if use_llm:
         try:
             if search.VEC_PATH.exists():
-                offered = search.similar_categories(query)
+                # categories close in meaning + categories of the best-matching products
+                near = search.similar_categories(query, n=12)
+                cat = catalog()
+                hit_cats = [cat.at[pid, "category1"] for pid, _ in search.search(query, top=40, mode="dense")]
+                offered = list(dict.fromkeys(near + [c for c in hit_cats if isinstance(c, str)]))[:20]
             parsed = llm.chat_json([{"role": "user", "content": prompts.DISCOVER_PARSE.format(
                 query=query, categories="، ".join(offered) or "-")}],
                 model=llm.ROUTER_MODEL, task="discover_parse", max_tokens=600)
@@ -141,7 +145,7 @@ def understand(query: str, use_llm: bool = True) -> dict:
 # ("تیغ و توری ریش تراش" next to "ریش تراش"). They are dropped unless the
 # request itself asks for them.
 _ACCESSORY = re.compile(r"(?:^|\s)(?:یدک|تیغ|توری|پارچه|کاور|روکش|محافظ|قاب|شانه|برس سری|سری یدک|"
-                        r"لوازم جانبی|بند|کیسه|فیلتر|شارژر|آداپتور|جعبه|پک یدک|کاست|روغن|لامپ)(?:\s|$)")
+                        r"لوازم جانبی|بند|کیسه|فیلتر|شارژر|آداپتور|جعبه|پک یدک|کاست|روغن|لامپ|نوک|مغزی|مغز)(?:\s|$)")
 
 
 def _drop_accessories(cands: pd.DataFrame, request: str) -> pd.DataFrame:
@@ -220,7 +224,7 @@ def recommend(query: str, *, k: int | None = None, mode: str = "full",
     # "ریش تراش" request should not drift to pencil sharpeners ("تراش").
     if want:
         has_all = cands["title"].map(lambda t: want <= set(tokens(t))).astype(float)
-        if has_all.sum() >= DEFAULT_K:  # enough exact matches: keep only those
+        if has_all.sum() >= 3 * DEFAULT_K:  # plenty of exact matches: keep only those
             cands = cands[has_all > 0]
         else:
             # few exact matches: their categories tell which kind of product is
@@ -252,8 +256,16 @@ def recommend(query: str, *, k: int | None = None, mode: str = "full",
         filt = filt[filt["price"] >= c["price_min"]]
     if c["budget"] == "low" and not c["price_max"]:
         # cheaper than half of the matching products AND than half of the category
-        cheap = filt[(filt["price"] <= pool_median) & (filt["price_pct_in_category"] <= 50)]
-        filt = cheap if len(cheap) >= c["k"] else filt[filt["price_pct_in_category"] <= 50]
+        # Cheaper than half of the matching products AND of the category; when that
+        # leaves too few, relax one step at a time and say so.
+        steps = [(filt["price"] <= pool_median) & (filt["price_pct_in_category"] <= 50),
+                 filt["price_pct_in_category"] <= 50, filt["price"] <= pool_median]
+        for i, mask in enumerate(steps):
+            if mask.sum() >= c["k"] or i == len(steps) - 1:
+                if i:
+                    notes.append("محصول کافی که از هر دو نظر ارزان باشد نبود؛ شرط قیمت کمی آسان‌تر شد.")
+                filt = filt[mask] if mask.any() else filt
+                break
         notes.append(f"«ارزان» یعنی حداکثر میانه‌ی قیمت محصولات مشابه ({pool_median / 10:,.0f} تومان) "
                      "و ارزان‌تر از نیمی از محصولات همان دسته.")
     elif c["budget"] == "high" and not c["price_min"]:

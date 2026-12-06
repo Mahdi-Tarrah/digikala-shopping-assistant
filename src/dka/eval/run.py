@@ -29,7 +29,7 @@ from .. import llm, qa as QA, reviews, router as R, search, stats
 from .. import manager as M
 from ..catalog import catalog
 from ..config import RESULTS_DIR, ROOT
-from ..text import normalize_fa
+from ..text import normalize_fa, tokens
 from . import judge
 
 # EVAL_SPLIT=heldout runs the held-out sets (built after the design was frozen)
@@ -212,6 +212,10 @@ _TREND = {"up": ["افزایش", "بهبود", "بیشتر شده", "بالا ر
           "flat": ["ثابت", "تغییر چندانی", "پایدار", "تقریباً یکسان", "نوسان"]}
 
 
+_GENERIC_TITLE = set(tokens("ادو تویلت پرفیوم ادکلن عطر مردانه زنانه مدل کد حجم میلی لیتر گرم عددی بسته "
+                            "سایز رنگ طرح مناسب انواع پوست مو"))
+
+
 def key_fact_ok(q: dict, answer: str) -> bool:
     g = q["gold"]
     if q["intent"] in ("complaints", "praises"):
@@ -220,7 +224,14 @@ def key_fact_ok(q: dict, answer: str) -> bool:
         return bool(g["best_brand"]) and _mentions(answer, [g["best_brand"]])
     if q["intent"] == "trend":
         return _mentions(answer, _TREND[g["direction"]])
-    return _mentions(answer, [" ".join(t.split()[:3]) for t in g["top_titles"]])
+    # A product counts as named when two of its distinctive title words appear
+    # (answers shorten "ادو تویلت مردانه ژاک بوگارت مدل Silver Scent" to "ژاک بوگارت Silver Scent").
+    said = set(tokens(answer))
+    for title in g["top_titles"]:
+        words = [w for w in tokens(title) if w not in _GENERIC_TITLE and not w.isdigit()]
+        if len([w for w in words if w in said]) >= min(2, len(words)):
+            return True
+    return False
 
 
 def eval_manager(q: dict, mode: str) -> dict:

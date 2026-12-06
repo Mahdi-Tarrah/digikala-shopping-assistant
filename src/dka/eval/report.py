@@ -114,7 +114,7 @@ def summarise() -> dict:
     extra = RESULTS_DIR / "extra.json"
     if extra.exists():
         s.update(json.loads(extra.read_text(encoding="utf-8")))
-    name = "summary_heldout.json" if OUT.name.endswith("heldout") else "summary.json"
+    name = "summary.json" if OUT.name == "eval" else f"summary_{OUT.name[5:]}.json"
     (RESULTS_DIR / name).write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     return s
 

@@ -33,7 +33,7 @@ whose gold answers are computed from the data.
 
 <table>
 <tr>
-<td width="25%" align="center"><h3>100%</h3><sub><b>key finding right</b><br>manager analytics, 25 questions<br>(zero-shot baseline: 56%)</sub></td>
+<td width="25%" align="center"><h3>100%</h3><sub><b>key finding right</b><br>manager analytics, 25 questions<br>(zero-shot baseline: 60%)</sub></td>
 <td width="25%" align="center"><h3>64% → 99%</h3><sub><b>numbers found in the data</b><br>manager reports<br>baseline → full system</sub></td>
 <td width="25%" align="center"><h3>96%</h3><sub><b>citations really supported</b><br>review QA, judged point by point<br>(100% valid ids by code)</sub></td>
 <td width="25%" align="center"><h3>0.739</h3><sub><b>Macro F1</b>, recommendation<br>100k test reviews, Yalda + LoRA<br>(TF-IDF 0.706, majority 0.295)</sub></td>
@@ -45,9 +45,9 @@ whose gold answers are computed from the data.
 | **Discover** | 54% relevant in top 5, 70% meet the constraints | **85%** relevant, **100%** meet price / brand / budget, higher buyer satisfaction (Wilson 0.66 → 0.80) |
 | **Ask about a product** | no citations; top aspect named 81% | **100%** valid citations, **96%** supported by the cited reviews, top aspect named **100%**, judged faithfulness on par (4.25 vs 4.12) |
 | **Compare** | right winner on clear pairs 20%, warns on thin data 40% | right winner **100%**, never overclaims on ties, warns on thin data **100%**, faithfulness 3.85 → **4.90** / 5 |
-| **Manager analytics** | 56% key finding, 64% of numbers real, 14 s | **100%** key finding, **99%** numbers real, right analysis and category 100%, **6 s** |
+| **Manager analytics** | 60% key finding, 64% of numbers real, 14 s | **100%** key finding, **99%** numbers real, right analysis and category 100%, **6 s** |
 | **Recommendation** | majority class 0.295 Macro F1 | **0.739** (Yalda + LoRA), TF-IDF 0.706 |
-| **Held-out questions** (run once, after the design was frozen) | | same picture; discovery 76% relevant, 88% constraints ([details](#held-out-check-questions-no-design-choice-was-made-on)) |
+| **Held-out questions** (run once, after the design was frozen) | | same picture; discovery 76% → **80%** relevant and **100%** constraints on a second fresh set after fixes ([details](#held-out-check-questions-no-design-choice-was-made-on)) |
 
 All numbers come from fixed question sets with gold answers computed from the data;
 generator Gemma 4 12B, judge Qwen 3.6 35B-A3B (another model family), both run locally. A human rater
@@ -256,7 +256,7 @@ at a time.
 | Right analysis chosen | – | **100%** |
 | Right category | – | **100%** |
 | Refuses questions the data cannot answer | – | **100%** |
-| Key finding from the data stated | 56% | **100%** |
+| Key finding from the data stated | 60% | **100%** |
 | Numbers found in the data (code) | 64% | **99%** |
 | Judge: relevance (1–5) | 3.16 | **4.96** |
 | Judge: usefulness (1–5) | 2.48 | **4.32** |
@@ -301,23 +301,34 @@ and seed ([eval_sets/heldout/](eval_sets/heldout)) and run **once**, with no cha
 | QA: judged faithfulness (1–5) | 4.12 | **4.19** | 3.75 |
 | Compare: right winner · no overclaim on ties · warns on thin data | 100% · 100% · 100% | **100% · 100% · 100%** | 40% · 60% · 20% |
 | Compare: judged faithfulness (1–5) | 4.90 | **4.60** | 3.60 |
-| Manager: right analysis and category · key finding | 100% · 100% | **100% · 96%** | – · 56% |
+| Manager: right analysis and category · key finding | 100% · 100% | **100% · 100%** | – · 64% |
 | Manager: judged faithfulness (1–5) | 4.16 | **3.96** | 1.60 |
 
 Everything that is enforced by code (citations, numbers, verdicts, routing, refusals) holds on
 new questions. **Discovery is where the main scores were optimistic**: 9 points lower on
-relevance and 12 on constraints. The held-out failures, left unfixed so this check stays clean:
+relevance and 12 on constraints. Its held-out failures were then fixed:
 
-* «مداد رنگی» (coloured pencils) also returned *pencil leads* (نوک مداد): "نوک" is not in the
-  accessory list.
-* «زیرانداز برای پیک نیک» (picnic mat) returned *hospital underpads* (زیرانداز بیمار): the
-  word matches and the category choice missed the outdoor sense.
-* «کفش ورزشی زنانه ارزون» and «ماشین کنترلی زیر ۱۰۰ هزار تومن» returned only one and two
-  products: the "cheap" rule (below both medians) is strict when few products match.
-* «کیسه خواب ارزون»: no sleeping bag passed both price medians, so the system relaxed the
-  budget and said so; the check counts it as a miss.
-* One manager answer (low-recommendation products in men's perfume) did not name the products
-  the data ranks lowest.
+| Held-out failure | Fix |
+|---|---|
+| «مداد رنگی» also returned pencil leads (نوک مداد) | "نوک / مغزی" added to the accessory words |
+| «زیرانداز پیک نیک» returned hospital underpads | categories offered to the parser now include those of the best-matching products, and the parser is told the category must fit the use (picnic → camping); there is no picnic mat in the data, so it now says "no exact match" and shows picnic bags |
+| «کفش ورزشی زنانه ارزون», «کیسه خواب ارزون»: one result, or none that passed | "cheap" relaxes one step at a time (both medians → category median → matched-products median) and says so |
+| A manager answer was scored as missing the lowest-ranked perfumes | a checker error: the answer named them in short form («ژاک بوگارت Silver Scent»); products now count as named when two distinctive title words appear. Stored answers were rescored (manager key finding: 96% → 100%; baselines 56% → 60% and 64%) |
+
+Because those fixes were made on the held-out set, they were measured on a **second fresh set**
+of 30 discovery requests (other product types again, [eval_sets/heldout2/](eval_sets/heldout2)),
+run once:
+
+| Discovery | Main set | Held-out 1 (before fixes) | **Fresh set 2 (after fixes)** |
+|---|---|---|---|
+| Relevant in top 5, full system | 85% | 76% | **80%** |
+| Meeting price / brand / budget, full system | 100% | 88% | **100%** |
+| Relevant in top 5, baseline | 54% | 54% | 45% |
+
+Failures on the fresh set, left unfixed: «ماژیک وایت برد» also returns ink refills and
+cartridges (جوهر، کارتریج are not accessory words yet); «صندل زنانه» (women's sandals) returns a
+sandalwood-scented perfume (صندل also means sandalwood); «کادو برای مادر که اهل آشپزیه» returns
+toy kitchens, because the data has no kitchenware at all, and the system did not say so.
 
 ### Retrieval: which search wins
 

@@ -118,7 +118,7 @@
    "intent_ok": null,
    "category_ok": null,
    "refused_ok": null,
-   "key_fact_ok": 0.56,
+   "key_fact_ok": 0.6,
    "number_precision": 0.6428,
    "rules_share": null
   },
