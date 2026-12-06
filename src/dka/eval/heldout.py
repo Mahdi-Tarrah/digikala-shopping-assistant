@@ -107,6 +107,41 @@ def build_second() -> None:
     print("heldout2 discover", len(rows))
 
 
+PRODUCTS3 = [
+    ("دمپایی مردانه", "کفش مردانه", None),
+    ("خودکار ژله ای", "نوشت افزار", None),
+    ("ضد تعریق", "ضد تعریق", None),
+    ("کتاب رمان عاشقانه", "کتاب شعر و ادبیات", None),
+    ("تی شرت زنانه", "لباس زنانه", None),
+    ("عروسک پولیشی", "اسباب بازی", None),
+    ("سرم پوست", "مراقبت پوست", None),
+    ("چادر مسافرتی", "لوازم کمپینگ", None),
+    ("شانه مو", "آرایش مو", None),
+    ("کیف پول مردانه", "اکسسوری مردانه", None),
+    ("ماسک صورت", "مراقبت پوست", None),
+    ("دفتر برنامه ریزی", "دفتر و کاغذ و مقوا", None),
+]
+FREE3 = [
+    {"id": "K-free-1", "query": "یه چیز کاربردی برای سفر با هواپیما", "gold": {}},
+    {"id": "K-free-2", "query": "کرم ضد آفتاب بچه که پوستشو اذیت نکنه", "gold": {}},
+    {"id": "K-free-3", "query": "هدفون بی سیم خوب و ارزون", "gold": {"budget": "low"}},
+    {"id": "K-free-4", "query": "کتاب داستان کوتاه برای شروع کتاب خوندن", "gold": {}},
+    {"id": "K-free-5", "query": "عطر مردانه خنک برای تابستون زیر ۳۰۰ هزار تومن", "gold": {"price_max_toman": 300_000}},
+    {"id": "K-free-6", "query": "اسباب بازی فکری برای بچه ۵ ساله که بچه ها دوستش داشتن", "gold": {"satisfaction": True}},
+]
+
+
+def build_third() -> None:
+    S.SEED = 4040
+    S.PRODUCTS = PRODUCTS3
+    out = S.OUT / "heldout3"
+    out.mkdir(parents=True, exist_ok=True)
+    rows = [dict(q, id="K" + q["id"][1:]) for q in S.build_discover()
+            if not q["id"].startswith(("D-brief", "D-free"))] + FREE3
+    (out / "discover.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("heldout3 discover", len(rows))
+
+
 if __name__ == "__main__":
     import sys
-    build_second() if sys.argv[1:] == ["second"] else main()
+    {"second": build_second, "third": build_third}.get((sys.argv[1:] or [""])[0], main)()

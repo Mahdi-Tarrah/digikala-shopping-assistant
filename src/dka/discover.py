@@ -75,8 +75,10 @@ def parse_rules(query: str) -> dict:
     if m and 1 <= int(m.group(1)) <= 20:
         out["k"] = int(m.group(1))
     brand = match_brand(q)
-    if brand and (len(brand) >= 4 or re.search(r"برند|مارک", q)):
-        out["brand"] = brand  # short names ("شون") are also common words
+    if brand and re.search(r"برند|مارک", q):
+        out["brand"] = brand  # many brand names are also words ("مادر", "صندل", "شون")
+    elif brand:
+        out["_brand_candidate"] = brand
     return out
 
 
@@ -94,9 +96,10 @@ def match_brand(q: str) -> str | None:
     global _BRANDS
     if _BRANDS is None:
         _BRANDS = _brands()
-    padded = f" {q} "
+    flat = lambda t: " " + re.sub(r"[-_.]", " ", normalize_fa(t).replace("‌", " ")) + " "
+    padded = flat(q)  # "اورال بی" matches the catalogue's "اورال-بی"
     for b in _BRANDS:
-        if f" {b} " in padded:
+        if flat(b) in padded:
             return b
     return None
 
@@ -130,11 +133,14 @@ def understand(query: str, use_llm: bool = True) -> dict:
          "categories": [x for x in (parsed.get("categories") or []) if x in offered][:2]}
     if parsed.get("brand"):
         b = normalize_fa(str(parsed["brand"]))
-        c["brand"] = match_brand(b) if b and b in normalize_fa(query) else None
+        c["brand"] = match_brand(b) if b and match_brand(query) == match_brand(b) else None
     for key in ("price_max_toman", "price_min_toman"):
         v = parsed.get(key)
         if isinstance(v, (int, float)) and v > 0:
             c[key.replace("_toman", "")] = int(v * 10)
+    candidate = rules.pop("_brand_candidate", None)
+    if candidate and c.get("brand") == candidate:
+        rules["brand"] = candidate  # a brand word without "برند": only if the LLM also read it as a brand
     c.update(rules)  # rules win for numbers, budget words and brands
     return c
 
@@ -145,13 +151,24 @@ def understand(query: str, use_llm: bool = True) -> dict:
 # ("تیغ و توری ریش تراش" next to "ریش تراش"). They are dropped unless the
 # request itself asks for them.
 _ACCESSORY = re.compile(r"(?:^|\s)(?:یدک|تیغ|توری|پارچه|کاور|روکش|محافظ|قاب|شانه|برس سری|سری یدک|"
-                        r"لوازم جانبی|بند|کیسه|فیلتر|شارژر|آداپتور|جعبه|پک یدک|کاست|روغن|لامپ|نوک|مغزی|مغز)(?:\s|$)")
+                        r"لوازم جانبی|بند|کیسه|فیلتر|شارژر|آداپتور|جعبه|پک یدک|کاست|روغن|لامپ|نوک|مغزی|مغز|"
+                        r"جوهر|کارتریج|شارژ|رافیل|ریفیل)(?:\s|$)")
+
+
+# Product families the dataset does not contain (see docs/DATA.md).
+_UNCOVERED = re.compile(r"آشپز|ظروف|قابلمه|ماهیتابه|یخچال|لباسشویی|جاروبرقی|مایکروویو|اجاق|"
+                        r"موبایل|گوشی|لپ ?تاپ|تبلت|تلویزیون|هدفون|هندزفری|کامپیوتر|مانیتور|کنسول بازی")
+
+
+def _head(title: str, n: int = 2) -> str:
+    """Accessories are named by their first words ("تیغ و توری ریش تراش",
+    "جوهر ماژیک"); a sandal "with a strap" (صندل بند دار) is not one."""
+    return " " + " ".join(normalize_fa(title).replace("‌", " ").split()[:n]) + " "
 
 
 def _drop_accessories(cands: pd.DataFrame, request: str) -> pd.DataFrame:
     asked = set(_ACCESSORY.findall(" " + normalize_fa(request).replace("‌", " ") + " "))
-    titles = cands["title"].map(lambda t: " " + normalize_fa(t).replace("‌", " ") + " ")
-    found = titles.map(lambda t: set(_ACCESSORY.findall(t)))
+    found = cands["title"].map(lambda t: set(_ACCESSORY.findall(_head(t))))
     keep = found.map(lambda f: not f or f <= asked)
     return cands[keep] if keep.sum() >= 5 else cands
 
@@ -286,6 +303,10 @@ def recommend(query: str, *, k: int | None = None, mode: str = "full",
     # Say so when nothing matches the request exactly, instead of silently
     # showing the closest products (e.g. a brand that does not make the item).
     exact = not want or any(want <= set(tokens(t)) for t in top["title"])
+    if _UNCOVERED.search(normalize_fa(f"{query} {c['product']}").replace("‌", " ")):
+        notes.append("این داده لوازم آشپزخانه، لوازم برقی و کالای دیجیتال ندارد؛ "
+                     "نتیجه‌ها نزدیک‌ترین کالاهای موجودند و ممکن است چیزی که خواستی نباشند.")
+        exact = False
     if not exact:
         notes.append(f"محصولی که دقیقاً «{c['product']}» باشد"
                      + (f" از برند {c['brand']}" if c["brand"] else "")

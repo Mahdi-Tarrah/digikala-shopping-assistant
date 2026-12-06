@@ -47,7 +47,7 @@ whose gold answers are computed from the data.
 | **Compare** | right winner on clear pairs 20%, warns on thin data 40% | right winner **100%**, never overclaims on ties, warns on thin data **100%**, faithfulness 3.85 → **4.90** / 5 |
 | **Manager analytics** | 60% key finding, 64% of numbers real, 14 s | **100%** key finding, **99%** numbers real, right analysis and category 100%, **6 s** |
 | **Recommendation** | majority class 0.295 Macro F1 | **0.739** (Yalda + LoRA), TF-IDF 0.706 |
-| **Held-out questions** (run once, after the design was frozen) | | same picture; discovery 76% → **80%** relevant and **100%** constraints on a second fresh set after fixes ([details](#held-out-check-questions-no-design-choice-was-made-on)) |
+| **Held-out questions** (run once, after the design was frozen) | | same picture; discovery **76–80%** relevant and **88–100%** within constraints on three sets of new requests ([details](#held-out-check-questions-no-design-choice-was-made-on)) |
 
 All numbers come from fixed question sets with gold answers computed from the data;
 generator Gemma 4 12B, judge Qwen 3.6 35B-A3B (another model family), both run locally. A human rater
@@ -325,10 +325,32 @@ run once:
 | Meeting price / brand / budget, full system | 100% | 88% | **100%** |
 | Relevant in top 5, baseline | 54% | 54% | 45% |
 
-Failures on the fresh set, left unfixed: «ماژیک وایت برد» also returns ink refills and
-cartridges (جوهر، کارتریج are not accessory words yet); «صندل زنانه» (women's sandals) returns a
-sandalwood-scented perfume (صندل also means sandalwood); «کادو برای مادر که اهل آشپزیه» returns
-toy kitchens, because the data has no kitchenware at all, and the system did not say so.
+Its failures were fixed too, and measured on a **third fresh set** (30 more requests,
+[eval_sets/heldout3/](eval_sets/heldout3), run once):
+
+| Fresh-set-2 failure | Fix |
+|---|---|
+| «ماژیک وایت برد» also returned ink refills and cartridges | جوهر، کارتریج، شارژ added to the accessory words |
+| «صندل زنانه» returned a sandalwood perfume | "صندل" is also a perfume brand and was read as one; a brand word now counts only with "برند / مارک" in the request or when the LLM also reads it as a brand (the same rule stops «کادو برای **مادر**» from filtering by the brand "مادر") |
+| «صندل زنانه بند دار» would be dropped as an accessory ("بند" = strap) | accessory words are now checked only in the first two words of a title, where accessories are named ("تیغ و توری …", "جوهر ماژیک …") |
+| «کادو برای مادر که اهل آشپزیه» returned toy kitchens silently | requests for product families the data does not have (kitchen, appliances, electronics) now get an explicit notice |
+| «مسواک اورال بی» did not match the brand «اورال-بی» | hyphens and spaces are equivalent when matching brands |
+
+| Discovery, full system | Main set | Held-out 1 | Fresh set 2 | **Fresh set 3** |
+|---|---|---|---|---|
+| Relevant in top 5 | 85% | 76% | 80% | **76%** |
+| Meeting price / brand / budget | 100% | 88% | 100% | **100%** |
+| Mean Wilson satisfaction of results | 0.80 | 0.78 | – | **0.86** |
+| Baseline, relevant in top 5 | 54% | 54% | 45% | 45% |
+
+On new requests the system lands at **76–80% relevant and 88–100% within the constraints**,
+against 45–54% relevant for keyword search; every fresh set also brings a few new long-tail
+cases. On set 3: «کتاب رمان عاشقانه» returns classic novels rather than romance; «چادر
+مسافرتی» (tent) returns travel bags and a tent *bag*, because the data has almost no tents and
+the system does not detect that; «هدفون بی سیم» returns instrument strings, with the
+"no electronics in this data" notice shown; «عطر مردانه خنک زیر ۳۰۰ هزار تومن» finds a single
+product. Chasing each new set would only move the optimism to the next one, so these are
+documented, not tuned.
 
 ### Retrieval: which search wins
 
